@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1530" viewBox="0 0 1420 1530">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .part-line { stroke: #999999; stroke-width: 1.1; stroke-dasharray: 6 5; }
+      .part-text { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .action      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .action-grey { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .action-text { font: 400 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .decision      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .decision-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .terminal      { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .terminal-text { font: 700 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .bar        { fill: #000000; }
+      .node-start { fill: #000000; }
+      .node-end-o { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .node-end-i { fill: #000000; }
+      .flow { stroke: #000000; stroke-width: 1.5; fill: none; marker-end: url(#arw); }
+      .alt  { stroke: #000000; stroke-width: 1.3; fill: none; stroke-dasharray: 7 4; marker-end: url(#arw-open); }
+      .lbl { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+      .st  { font: italic 400 10px Arial, Helvetica, sans-serif; fill: #333333; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1420" height="1530"/>
+  <rect class="frame" x="12" y="12" width="1396" height="1506"/>
+  <text class="title" x="710" y="48">Activity Diagram — Appointment and Consultation Workflow</text>
+
+  <text class="part-text" x="220" y="100">Patient</text>
+  <text class="part-text" x="560" y="100">Front Desk Staff</text>
+  <text class="part-text" x="900" y="100">Doctor</text>
+  <text class="part-text" x="1230" y="100">Lab Staff</text>
+  <line class="part-line" x1="390" y1="115" x2="390" y2="1500"/>
+  <line class="part-line" x1="730" y1="115" x2="730" y2="1500"/>
+  <line class="part-line" x1="1070" y1="115" x2="1070" y2="1500"/>
+  <circle class="node-start" cx="220" cy="150" r="11"/>
+  <rect class="action" x="130" y="191" width="180" height="48" rx="6"/>
+  <text class="action-text" x="220" y="207.5">Choose Doctor,</text>
+  <text class="action-text" x="220" y="222.5">Date and Time Slot</text>
+  <path class="flow" d="M220,161 L220,191"/>
+  <rect class="action" x="125" y="276" width="190" height="48" rx="6"/>
+  <text class="action-text" x="220" y="292.5">Select Visit Mode</text>
+  <text class="action-text" x="220" y="307.5">(In-person / Video)</text>
+  <path class="flow" d="M220,239 L220,276"/>
+  <polygon class="decision" points="220,362 295,400 220,438 145,400"/>
+  <text class="decision-text" x="220" y="400">Slot valid?</text>
+  <path class="flow" d="M220,324 L220,362"/>
+  <text class="st" x="222" y="452">working day, not on leave, within hours,</text>
+  <text class="st" x="222" y="466">not in the past, no overlap</text>
+  <rect class="action-grey" x="135" y="501" width="170" height="48" rx="6"/>
+  <text class="action-text" x="220" y="517.5">Show Error, Pick</text>
+  <text class="action-text" x="220" y="532.5">Another Slot</text>
+  <path class="flow" d="M220,438 L220,501"/>
+  <text class="lbl" x="238" y="488">No</text>
+  <path class="alt" d="M135,525 L60,525 L60,215 L130,215"/>
+  <text class="lbl" x="60" y="370">Retry</text>
+  <rect class="action" x="470" y="376" width="180" height="48" rx="6"/>
+  <text class="action-text" x="560" y="392.5">Review Pending</text>
+  <text class="action-text" x="560" y="407.5">Booking</text>
+  <path class="flow" d="M295,400 L470,400"/>
+  <text class="lbl" x="330" y="390">Yes</text>
+  <text class="st" x="330" y="418">PENDING</text>
+  <polygon class="decision" points="560,457 635,495 560,533 485,495"/>
+  <text class="decision-text" x="560" y="495">Approve?</text>
+  <path class="flow" d="M560,424 L560,457"/>
+  <rect class="terminal" x="475" y="569" width="170" height="42" rx="21"/>
+  <text class="terminal-text" x="560" y="590">CANCELLED</text>
+  <path class="flow" d="M560,533 L560,569"/>
+  <text class="lbl" x="576" y="553">No</text>
+  <text class="st" x="560" y="625">slot freed, patient notified</text>
+  <polygon class="decision" points="900,642 975,680 900,718 825,680"/>
+  <text class="decision-text" x="900" y="680">Video visit?</text>
+  <path class="flow" d="M635,495 L900,495 L900,642"/>
+  <text class="lbl" x="680" y="485">Yes</text>
+  <text class="st" x="948" y="560">APPROVED</text>
+  <rect class="action" x="125" y="656" width="190" height="48" rx="6"/>
+  <text class="action-text" x="220" y="672.5">Enter Waiting Room</text>
+  <text class="action-text" x="220" y="687.5">(opens 10 min early)</text>
+  <path class="flow" d="M825,680 L315,680"/>
+  <text class="lbl" x="700" y="670">Yes</text>
+  <polygon class="decision" points="900,762 975,800 900,838 825,800"/>
+  <text class="decision-text" x="900" y="793.5">Patient joined</text>
+  <text class="decision-text" x="900" y="806.5">within 10 min?</text>
+  <path class="flow" d="M220,704 L220,800 L825,800"/>
+  <rect class="terminal" x="1130" y="779" width="200" height="42" rx="21"/>
+  <text class="terminal-text" x="1230" y="800">CANCELLED (NO-SHOW)</text>
+  <path class="flow" d="M975,800 L1130,800"/>
+  <text class="lbl" x="1050" y="790">No — mark no-show</text>
+  <rect class="action" x="805" y="876" width="190" height="48" rx="6"/>
+  <text class="action-text" x="900" y="892.5">Admit Patient,</text>
+  <text class="action-text" x="900" y="907.5">WebRTC Video Call</text>
+  <path class="flow" d="M900,838 L900,876"/>
+  <text class="lbl" x="918" y="860">Yes</text>
+  <polygon class="decision" points="900,975 920,995 900,1015 880,995"/>
+  <path class="flow" d="M900,924 L900,975"/>
+  <path class="flow" d="M975,680 L1385,680 L1385,995 L920,995"/>
+  <text class="lbl" x="1180" y="670">No — in-person visit</text>
+  <rect class="action" x="800" y="1061" width="200" height="48" rx="6"/>
+  <text class="action-text" x="900" y="1077.5">Record Diagnosis, Prescription</text>
+  <text class="action-text" x="900" y="1092.5">and Follow-up Date</text>
+  <path class="flow" d="M900,1015 L900,1061"/>
+  <text class="st" x="960" y="1125">COMPLETED</text>
+  <polygon class="decision" points="900,1152 975,1190 900,1228 825,1190"/>
+  <text class="decision-text" x="900" y="1183.5">Tests</text>
+  <text class="decision-text" x="900" y="1196.5">suggested?</text>
+  <path class="flow" d="M900,1109 L900,1152"/>
+  <rect class="action" x="130" y="1166" width="180" height="48" rx="6"/>
+  <text class="action-text" x="220" y="1182.5">Accept or Reject</text>
+  <text class="action-text" x="220" y="1197.5">Each Test</text>
+  <path class="flow" d="M825,1190 L310,1190"/>
+  <text class="lbl" x="700" y="1180">Yes</text>
+  <text class="st" x="560" y="1208">SUGGESTED</text>
+  <polygon class="decision" points="220,1252 295,1290 220,1328 145,1290"/>
+  <text class="decision-text" x="220" y="1290">Accepted?</text>
+  <path class="flow" d="M220,1214 L220,1252"/>
+  <rect class="action" x="1140" y="1266" width="180" height="48" rx="6"/>
+  <text class="action-text" x="1230" y="1282.5">Run Test,</text>
+  <text class="action-text" x="1230" y="1297.5">Record Result</text>
+  <path class="flow" d="M295,1290 L1140,1290"/>
+  <text class="lbl" x="330" y="1280">Yes</text>
+  <text class="st" x="700" y="1308">ACCEPTED</text>
+  <rect class="terminal" x="790" y="1389" width="220" height="42" rx="21"/>
+  <text class="terminal-text" x="900" y="1410">COMPLETED — READY TO BILL</text>
+  <path class="flow" d="M900,1228 L900,1389"/>
+  <text class="lbl" x="916" y="1250">No</text>
+  <path class="flow" d="M1230,1314 L1230,1410 L1010,1410"/>
+  <text class="st" x="1288" y="1360">test COMPLETED</text>
+  <path class="alt" d="M220,1328 L220,1410 L790,1410"/>
+  <text class="lbl" x="450" y="1400">No — test dropped (not billed)</text>
+  <circle class="node-end-o" cx="900" cy="1470" r="13"/>
+  <circle class="node-end-i" cx="900" cy="1470" r="8"/>
+  <path class="flow" d="M900,1431 L900,1457"/>
+</svg>

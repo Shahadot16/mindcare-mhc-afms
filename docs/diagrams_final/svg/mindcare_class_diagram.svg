@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2130" height="1380" viewBox="0 0 2130 1380">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .cls      { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .cls-hdr  { fill: #eaeaea; stroke: #000000; stroke-width: 1.5; }
+      .cls-name { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .stereo   { font: italic 400 10px Arial, Helvetica, sans-serif; fill: #333333; text-anchor: middle; }
+      .attr     { font: 400 11px 'Courier New', Courier, monospace; fill: #000000; text-anchor: start; }
+      .meth     { font: 400 11px 'Courier New', Courier, monospace; fill: #000000; text-anchor: start; }
+      .sep      { stroke: #000000; stroke-width: 1.1; }
+      .assoc { stroke: #000000; stroke-width: 1.3; fill: none; }
+      .comp  { stroke: #000000; stroke-width: 1.3; fill: none; marker-start: url(#diamond); }
+      .dep   { stroke: #000000; stroke-width: 1.1; fill: none; stroke-dasharray: 6 4; marker-end: url(#arw-open); }
+      .mult  { font: 400 10px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="2130" height="1380"/>
+  <rect class="frame" x="12" y="12" width="2106" height="1356"/>
+  <text class="title" x="1065" y="48">MindCare Class Diagram — Domain Model</text>
+
+  <rect class="cls" x="40" y="100" width="300" height="126"/>
+  <rect class="cls-hdr" x="40" y="100" width="300" height="42"/>
+  <text class="stereo" x="190" y="115">«enumeration»</text>
+  <text class="cls-name" x="190" y="134">Role</text>
+  <text class="attr" x="52" y="160">Admin</text>
+  <text class="attr" x="52" y="178">Doctor</text>
+  <text class="attr" x="52" y="196">Staff</text>
+  <text class="attr" x="52" y="214">Patient</text>
+  <rect class="cls" x="40" y="270" width="300" height="144"/>
+  <rect class="cls-hdr" x="40" y="270" width="300" height="42"/>
+  <text class="stereo" x="190" y="285">«embedded»</text>
+  <text class="cls-name" x="190" y="304">Schedule</text>
+  <text class="attr" x="52" y="330">+ days : String[]</text>
+  <text class="attr" x="52" y="348">+ startHour : Number</text>
+  <text class="attr" x="52" y="366">+ endHour : Number</text>
+  <text class="attr" x="52" y="384">+ videoStartHour : Number</text>
+  <text class="attr" x="52" y="402">+ videoEndHour : Number</text>
+  <rect class="cls" x="40" y="520" width="300" height="162"/>
+  <rect class="cls-hdr" x="40" y="520" width="300" height="30"/>
+  <text class="cls-name" x="190" y="540">DoctorLeave</text>
+  <text class="attr" x="52" y="568">+ _id : ObjectId</text>
+  <text class="attr" x="52" y="586">+ doctor : User</text>
+  <text class="attr" x="52" y="604">+ date : String</text>
+  <text class="attr" x="52" y="622">+ reason : String</text>
+  <text class="attr" x="52" y="640">+ createdBy : User</text>
+  <line class="sep" x1="40" y1="652" x2="340" y2="652"/>
+  <text class="meth" x="52" y="670">+ addLeave()  // cancels visits</text>
+  <rect class="cls" x="40" y="740" width="300" height="216"/>
+  <rect class="cls-hdr" x="40" y="740" width="300" height="30"/>
+  <text class="cls-name" x="190" y="760">MoodEntry</text>
+  <text class="attr" x="52" y="788">+ _id : ObjectId</text>
+  <text class="attr" x="52" y="806">+ patient : User</text>
+  <text class="attr" x="52" y="824">+ date : String</text>
+  <text class="attr" x="52" y="842">+ mood : Number (1-5)</text>
+  <text class="attr" x="52" y="860">+ emotions : String[]</text>
+  <text class="attr" x="52" y="878">+ sleepHours : Number</text>
+  <text class="attr" x="52" y="896">+ anxiety : Number (0-10)</text>
+  <text class="attr" x="52" y="914">+ note : String</text>
+  <line class="sep" x1="40" y1="926" x2="340" y2="926"/>
+  <text class="meth" x="52" y="944">+ saveMood()</text>
+  <rect class="cls" x="40" y="1010" width="300" height="252"/>
+  <rect class="cls-hdr" x="40" y="1010" width="300" height="30"/>
+  <text class="cls-name" x="190" y="1030">Assessment</text>
+  <text class="attr" x="52" y="1058">+ _id : ObjectId</text>
+  <text class="attr" x="52" y="1076">+ patient : User</text>
+  <text class="attr" x="52" y="1094">+ type : PHQ9 | GAD7</text>
+  <text class="attr" x="52" y="1112">+ answers : Number[]</text>
+  <text class="attr" x="52" y="1130">+ score : Number</text>
+  <text class="attr" x="52" y="1148">+ severity : String</text>
+  <text class="attr" x="52" y="1166">+ riskFlag : Boolean</text>
+  <text class="attr" x="52" y="1184">+ reviewedBy : User</text>
+  <text class="attr" x="52" y="1202">+ reviewedAt : Date</text>
+  <line class="sep" x1="40" y1="1214" x2="340" y2="1214"/>
+  <text class="meth" x="52" y="1232">+ submitAssessment()</text>
+  <text class="meth" x="52" y="1250">+ review()</text>
+  <rect class="cls" x="390" y="100" width="300" height="360"/>
+  <rect class="cls-hdr" x="390" y="100" width="300" height="30"/>
+  <text class="cls-name" x="540" y="120">User</text>
+  <text class="attr" x="402" y="148">+ _id : ObjectId</text>
+  <text class="attr" x="402" y="166">+ fullName : String</text>
+  <text class="attr" x="402" y="184">+ email : String</text>
+  <text class="attr" x="402" y="202">+ password : String (bcrypt)</text>
+  <text class="attr" x="402" y="220">+ role : Role</text>
+  <text class="attr" x="402" y="238">+ contactNumber : String</text>
+  <text class="attr" x="402" y="256">+ age : Number</text>
+  <text class="attr" x="402" y="274">+ gender : String</text>
+  <text class="attr" x="402" y="292">+ specialization : String</text>
+  <text class="attr" x="402" y="310">+ consultationFee : Number</text>
+  <text class="attr" x="402" y="328">+ schedule : Schedule</text>
+  <text class="attr" x="402" y="346">+ salary : Number</text>
+  <text class="attr" x="402" y="364">+ commissionRate : Number</text>
+  <text class="attr" x="402" y="382">+ isActive : Boolean</text>
+  <text class="attr" x="402" y="400">+ lastLoginAt : Date</text>
+  <line class="sep" x1="390" y1="412" x2="690" y2="412"/>
+  <text class="meth" x="402" y="430">+ matchPassword()</text>
+  <text class="meth" x="402" y="448">+ hashPassword()</text>
+  <rect class="cls" x="390" y="570" width="300" height="180"/>
+  <rect class="cls-hdr" x="390" y="570" width="300" height="30"/>
+  <text class="cls-name" x="540" y="590">Message</text>
+  <text class="attr" x="402" y="618">+ _id : ObjectId</text>
+  <text class="attr" x="402" y="636">+ from : User</text>
+  <text class="attr" x="402" y="654">+ to : User</text>
+  <text class="attr" x="402" y="672">+ text : String</text>
+  <text class="attr" x="402" y="690">+ read : Boolean</text>
+  <line class="sep" x1="390" y1="702" x2="690" y2="702"/>
+  <text class="meth" x="402" y="720">+ sendMessage()</text>
+  <text class="meth" x="402" y="738">+ markRead()</text>
+  <rect class="cls" x="390" y="820" width="300" height="234"/>
+  <rect class="cls-hdr" x="390" y="820" width="300" height="30"/>
+  <text class="cls-name" x="540" y="840">Notification</text>
+  <text class="attr" x="402" y="868">+ _id : ObjectId</text>
+  <text class="attr" x="402" y="886">+ user : User</text>
+  <text class="attr" x="402" y="904">+ type : String</text>
+  <text class="attr" x="402" y="922">+ title : String</text>
+  <text class="attr" x="402" y="940">+ message : String</text>
+  <text class="attr" x="402" y="958">+ link : String</text>
+  <text class="attr" x="402" y="976">+ priority : normal | high</text>
+  <text class="attr" x="402" y="994">+ read : Boolean</text>
+  <line class="sep" x1="390" y1="1006" x2="690" y2="1006"/>
+  <text class="meth" x="402" y="1024">+ notify()</text>
+  <text class="meth" x="402" y="1042">+ markRead()</text>
+  <rect class="cls" x="390" y="1110" width="300" height="204"/>
+  <rect class="cls-hdr" x="390" y="1110" width="300" height="30"/>
+  <text class="cls-name" x="540" y="1130">AuditLog</text>
+  <text class="attr" x="402" y="1158">+ _id : ObjectId</text>
+  <text class="attr" x="402" y="1176">+ actor : User</text>
+  <text class="attr" x="402" y="1194">+ actorRole : String</text>
+  <text class="attr" x="402" y="1212">+ action : String</text>
+  <text class="attr" x="402" y="1230">+ entity : String</text>
+  <text class="attr" x="402" y="1248">+ entityId : String</text>
+  <text class="attr" x="402" y="1266">+ summary : String</text>
+  <text class="attr" x="402" y="1284">+ ip : String</text>
+  <text class="attr" x="402" y="1302">+ createdAt : Date</text>
+  <rect class="cls" x="740" y="100" width="300" height="468"/>
+  <rect class="cls-hdr" x="740" y="100" width="300" height="30"/>
+  <text class="cls-name" x="890" y="120">Appointment</text>
+  <text class="attr" x="752" y="148">+ _id : ObjectId</text>
+  <text class="attr" x="752" y="166">+ doctor : User</text>
+  <text class="attr" x="752" y="184">+ patient : User</text>
+  <text class="attr" x="752" y="202">+ date : String</text>
+  <text class="attr" x="752" y="220">+ startTime : String</text>
+  <text class="attr" x="752" y="238">+ endTime : String</text>
+  <text class="attr" x="752" y="256">+ mode : VisitMode</text>
+  <text class="attr" x="752" y="274">+ status : AppointmentStatus</text>
+  <text class="attr" x="752" y="292">+ holdsSlot : Boolean</text>
+  <text class="attr" x="752" y="310">+ description : String</text>
+  <text class="attr" x="752" y="328">+ diagnosis : String</text>
+  <text class="attr" x="752" y="346">+ prescription : String</text>
+  <text class="attr" x="752" y="364">+ followUpDate : String</text>
+  <text class="attr" x="752" y="382">+ consultationFee : Number</text>
+  <text class="attr" x="752" y="400">+ isInvoiceGenerated : Boolean</text>
+  <text class="attr" x="752" y="418">+ tests : AppointmentTest[]</text>
+  <text class="attr" x="752" y="436">+ call : CallInfo</text>
+  <text class="attr" x="752" y="454">+ cancelledBy : String</text>
+  <line class="sep" x1="740" y1="466" x2="1040" y2="466"/>
+  <text class="meth" x="752" y="484">+ bookAppointment()</text>
+  <text class="meth" x="752" y="502">+ approve()</text>
+  <text class="meth" x="752" y="520">+ cancel()</text>
+  <text class="meth" x="752" y="538">+ submitDiagnosis()</text>
+  <text class="meth" x="752" y="556">+ markNoShow()</text>
+  <rect class="cls" x="740" y="680" width="300" height="90"/>
+  <rect class="cls-hdr" x="740" y="680" width="300" height="42"/>
+  <text class="stereo" x="890" y="695">«enumeration»</text>
+  <text class="cls-name" x="890" y="714">VisitMode</text>
+  <text class="attr" x="752" y="740">In-person  (15 min)</text>
+  <text class="attr" x="752" y="758">Video  (30 min)</text>
+  <rect class="cls" x="740" y="830" width="300" height="126"/>
+  <rect class="cls-hdr" x="740" y="830" width="300" height="42"/>
+  <text class="stereo" x="890" y="845">«enumeration»</text>
+  <text class="cls-name" x="890" y="864">AppointmentStatus</text>
+  <text class="attr" x="752" y="890">Pending</text>
+  <text class="attr" x="752" y="908">Approved</text>
+  <text class="attr" x="752" y="926">Completed</text>
+  <text class="attr" x="752" y="944">Cancelled</text>
+  <rect class="cls" x="1090" y="100" width="300" height="210"/>
+  <rect class="cls-hdr" x="1090" y="100" width="300" height="42"/>
+  <text class="stereo" x="1240" y="115">«embedded»</text>
+  <text class="cls-name" x="1240" y="134">AppointmentTest</text>
+  <text class="attr" x="1102" y="160">+ test : MedicalTest</text>
+  <text class="attr" x="1102" y="178">+ testName : String</text>
+  <text class="attr" x="1102" y="196">+ price : Number</text>
+  <text class="attr" x="1102" y="214">+ status : TestStatus</text>
+  <text class="attr" x="1102" y="232">+ result : String</text>
+  <text class="attr" x="1102" y="250">+ completedAt : Date</text>
+  <line class="sep" x1="1090" y1="262" x2="1390" y2="262"/>
+  <text class="meth" x="1102" y="280">+ respondToTest()</text>
+  <text class="meth" x="1102" y="298">+ completeTest()</text>
+  <rect class="cls" x="1090" y="390" width="300" height="144"/>
+  <rect class="cls-hdr" x="1090" y="390" width="300" height="42"/>
+  <text class="stereo" x="1240" y="405">«embedded»</text>
+  <text class="cls-name" x="1240" y="424">CallInfo</text>
+  <text class="attr" x="1102" y="450">+ patientJoinedAt : Date</text>
+  <text class="attr" x="1102" y="468">+ startedAt : Date</text>
+  <text class="attr" x="1102" y="486">+ endedAt : Date</text>
+  <text class="attr" x="1102" y="504">+ durationSec : Number</text>
+  <text class="attr" x="1102" y="522">+ endedBy : String</text>
+  <rect class="cls" x="1090" y="600" width="300" height="132"/>
+  <rect class="cls-hdr" x="1090" y="600" width="300" height="30"/>
+  <text class="cls-name" x="1240" y="620">MedicalTest</text>
+  <text class="attr" x="1102" y="648">+ _id : ObjectId</text>
+  <text class="attr" x="1102" y="666">+ testName : String</text>
+  <text class="attr" x="1102" y="684">+ description : String</text>
+  <text class="attr" x="1102" y="702">+ price : Number</text>
+  <text class="attr" x="1102" y="720">+ isActive : Boolean</text>
+  <rect class="cls" x="1090" y="820" width="300" height="126"/>
+  <rect class="cls-hdr" x="1090" y="820" width="300" height="42"/>
+  <text class="stereo" x="1240" y="835">«enumeration»</text>
+  <text class="cls-name" x="1240" y="854">TestStatus</text>
+  <text class="attr" x="1102" y="880">Suggested</text>
+  <text class="attr" x="1102" y="898">Accepted</text>
+  <text class="attr" x="1102" y="916">Rejected</text>
+  <text class="attr" x="1102" y="934">Completed</text>
+  <rect class="cls" x="1440" y="100" width="300" height="324"/>
+  <rect class="cls-hdr" x="1440" y="100" width="300" height="30"/>
+  <text class="cls-name" x="1590" y="120">Invoice</text>
+  <text class="attr" x="1452" y="148">+ _id : ObjectId</text>
+  <text class="attr" x="1452" y="166">+ invoiceNo : String</text>
+  <text class="attr" x="1452" y="184">+ appointment : Appointment</text>
+  <text class="attr" x="1452" y="202">+ patient : User</text>
+  <text class="attr" x="1452" y="220">+ doctor : User</text>
+  <text class="attr" x="1452" y="238">+ items : LineItem[]</text>
+  <text class="attr" x="1452" y="256">+ consultationAmount : Number</text>
+  <text class="attr" x="1452" y="274">+ testsAmount : Number</text>
+  <text class="attr" x="1452" y="292">+ discount : Number</text>
+  <text class="attr" x="1452" y="310">+ amount : Number</text>
+  <text class="attr" x="1452" y="328">+ status : Unpaid | Paid</text>
+  <text class="attr" x="1452" y="346">+ dueDate : String</text>
+  <text class="attr" x="1452" y="364">+ paidAt : Date</text>
+  <line class="sep" x1="1440" y1="376" x2="1740" y2="376"/>
+  <text class="meth" x="1452" y="394">+ generateInvoice()</text>
+  <text class="meth" x="1452" y="412">+ payInvoice()</text>
+  <rect class="cls" x="1440" y="500" width="300" height="108"/>
+  <rect class="cls-hdr" x="1440" y="500" width="300" height="42"/>
+  <text class="stereo" x="1590" y="515">«embedded»</text>
+  <text class="cls-name" x="1590" y="534">LineItem</text>
+  <text class="attr" x="1452" y="560">+ label : String</text>
+  <text class="attr" x="1452" y="578">+ type : Consultation | Test | Discount</text>
+  <text class="attr" x="1452" y="596">+ amount : Number</text>
+  <rect class="cls" x="1440" y="680" width="300" height="186"/>
+  <rect class="cls-hdr" x="1440" y="680" width="300" height="30"/>
+  <text class="cls-name" x="1590" y="700">Payment</text>
+  <text class="attr" x="1452" y="728">+ _id : ObjectId</text>
+  <text class="attr" x="1452" y="746">+ invoice : Invoice</text>
+  <text class="attr" x="1452" y="764">+ patient : User</text>
+  <text class="attr" x="1452" y="782">+ amount : Number</text>
+  <text class="attr" x="1452" y="800">+ method : PaymentMethod</text>
+  <text class="attr" x="1452" y="818">+ accountRef : String (masked)</text>
+  <text class="attr" x="1452" y="836">+ transactionId : String</text>
+  <text class="attr" x="1452" y="854">+ status : Success | Failed</text>
+  <rect class="cls" x="1440" y="940" width="300" height="126"/>
+  <rect class="cls-hdr" x="1440" y="940" width="300" height="42"/>
+  <text class="stereo" x="1590" y="955">«enumeration»</text>
+  <text class="cls-name" x="1590" y="974">PaymentMethod</text>
+  <text class="attr" x="1452" y="1000">Card</text>
+  <text class="attr" x="1452" y="1018">bKash</text>
+  <text class="attr" x="1452" y="1036">Nagad</text>
+  <text class="attr" x="1452" y="1054">Rocket</text>
+  <rect class="cls" x="1790" y="100" width="300" height="216"/>
+  <rect class="cls-hdr" x="1790" y="100" width="300" height="30"/>
+  <text class="cls-name" x="1940" y="120">PayrollRun</text>
+  <text class="attr" x="1802" y="148">+ _id : ObjectId</text>
+  <text class="attr" x="1802" y="166">+ month : String (YYYY-MM)</text>
+  <text class="attr" x="1802" y="184">+ entries : PayrollEntry[]</text>
+  <text class="attr" x="1802" y="202">+ total : Number</text>
+  <text class="attr" x="1802" y="220">+ status : Draft | Paid</text>
+  <text class="attr" x="1802" y="238">+ generatedBy : User</text>
+  <text class="attr" x="1802" y="256">+ paidAt : Date</text>
+  <line class="sep" x1="1790" y1="268" x2="2090" y2="268"/>
+  <text class="meth" x="1802" y="286">+ generatePayroll()</text>
+  <text class="meth" x="1802" y="304">+ payPayroll()</text>
+  <rect class="cls" x="1790" y="400" width="300" height="162"/>
+  <rect class="cls-hdr" x="1790" y="400" width="300" height="42"/>
+  <text class="stereo" x="1940" y="415">«embedded»</text>
+  <text class="cls-name" x="1940" y="434">PayrollEntry</text>
+  <text class="attr" x="1802" y="460">+ user : User</text>
+  <text class="attr" x="1802" y="478">+ baseSalary : Number</text>
+  <text class="attr" x="1802" y="496">+ commissionRate : Number</text>
+  <text class="attr" x="1802" y="514">+ commissionBase : Number</text>
+  <text class="attr" x="1802" y="532">+ commission : Number</text>
+  <text class="attr" x="1802" y="550">+ total : Number</text>
+  <rect class="cls" x="1790" y="660" width="300" height="168"/>
+  <rect class="cls-hdr" x="1790" y="660" width="300" height="30"/>
+  <text class="cls-name" x="1940" y="680">Expense</text>
+  <text class="attr" x="1802" y="708">+ _id : ObjectId</text>
+  <text class="attr" x="1802" y="726">+ title : String</text>
+  <text class="attr" x="1802" y="744">+ category : ExpenseCategory</text>
+  <text class="attr" x="1802" y="762">+ amount : Number</text>
+  <text class="attr" x="1802" y="780">+ date : String</text>
+  <text class="attr" x="1802" y="798">+ note : String</text>
+  <text class="attr" x="1802" y="816">+ createdBy : User</text>
+  <rect class="cls" x="1790" y="900" width="300" height="198"/>
+  <rect class="cls-hdr" x="1790" y="900" width="300" height="42"/>
+  <text class="stereo" x="1940" y="915">«enumeration»</text>
+  <text class="cls-name" x="1940" y="934">ExpenseCategory</text>
+  <text class="attr" x="1802" y="960">Rent</text>
+  <text class="attr" x="1802" y="978">Utilities</text>
+  <text class="attr" x="1802" y="996">Equipment</text>
+  <text class="attr" x="1802" y="1014">Medical Supplies</text>
+  <text class="attr" x="1802" y="1032">Maintenance</text>
+  <text class="attr" x="1802" y="1050">Marketing</text>
+  <text class="attr" x="1802" y="1068">Software</text>
+  <text class="attr" x="1802" y="1086">Other</text>
+  <path class="dep" d="M390,170 L340,170"/>
+  <path class="comp" d="M390,340 L340,340"/>
+  <text class="mult" x="376" y="330">1</text>
+  <text class="mult" x="352" y="330">0..1</text>
+  <path class="assoc" d="M390,400 L355,400 L355,600 L340,600"/>
+  <text class="mult" x="378" y="392">1</text>
+  <text class="mult" x="352" y="592">0..*</text>
+  <path class="assoc" d="M390,420 L365,420 L365,830 L340,830"/>
+  <text class="mult" x="352" y="822">0..*</text>
+  <path class="assoc" d="M390,440 L375,440 L375,1100 L340,1100"/>
+  <text class="mult" x="352" y="1092">0..*</text>
+  <path class="assoc" d="M540,460 L540,570"/>
+  <text class="mult" x="552" y="474">1</text>
+  <text class="mult" x="556" y="562">0..*</text>
+  <path class="assoc" d="M690,440 L710,440 L710,900 L690,900"/>
+  <text class="mult" x="700" y="432">1</text>
+  <text class="mult" x="700" y="892">0..*</text>
+  <path class="assoc" d="M690,400 L725,400 L725,1200 L690,1200"/>
+  <text class="mult" x="702" y="1192">0..*</text>
+  <path class="assoc" d="M690,180 L740,180"/>
+  <text class="mult" x="715" y="172">patient</text>
+  <text class="mult" x="698" y="194">1</text>
+  <text class="mult" x="730" y="194">0..*</text>
+  <path class="assoc" d="M690,240 L740,240"/>
+  <text class="mult" x="715" y="232">doctor</text>
+  <text class="mult" x="698" y="254">1</text>
+  <text class="mult" x="730" y="254">0..*</text>
+  <path class="comp" d="M1040,180 L1090,180"/>
+  <text class="mult" x="1078" y="172">0..*</text>
+  <path class="comp" d="M1040,450 L1090,450"/>
+  <text class="mult" x="1078" y="442">0..1</text>
+  <path class="dep" d="M890,568 L890,680"/>
+  <path class="dep" d="M1040,560 L1065,560 L1065,900 L1040,900"/>
+  <path class="assoc" d="M1390,290 L1415,290 L1415,660 L1390,660"/>
+  <text class="mult" x="1402" y="282">0..*</text>
+  <text class="mult" x="1400" y="652">1</text>
+  <path class="dep" d="M1390,250 L1425,250 L1425,880 L1390,880"/>
+  <path class="assoc" d="M890,100 L890,78 L1590,78 L1590,100"/>
+  <text class="mult" x="900" y="92">1</text>
+  <text class="mult" x="1606" y="92">0..1</text>
+  <path class="comp" d="M1590,424 L1590,500"/>
+  <text class="mult" x="1606" y="492">1..*</text>
+  <path class="assoc" d="M1740,380 L1765,380 L1765,760 L1740,760"/>
+  <text class="mult" x="1750" y="372">1</text>
+  <text class="mult" x="1752" y="752">0..*</text>
+  <path class="dep" d="M1590,866 L1590,940"/>
+  <path class="comp" d="M1940,316 L1940,400"/>
+  <text class="mult" x="1956" y="392">0..*</text>
+  <path class="dep" d="M1940,828 L1940,900"/>
+</svg>

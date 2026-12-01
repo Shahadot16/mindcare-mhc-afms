@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1420" viewBox="0 0 1300 1420">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .part-line { stroke: #999999; stroke-width: 1.1; stroke-dasharray: 6 5; }
+      .part-text { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .action      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .action-grey { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .action-text { font: 400 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .decision      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .decision-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .terminal      { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .terminal-text { font: 700 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .bar        { fill: #000000; }
+      .node-start { fill: #000000; }
+      .node-end-o { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .node-end-i { fill: #000000; }
+      .flow { stroke: #000000; stroke-width: 1.5; fill: none; marker-end: url(#arw); }
+      .alt  { stroke: #000000; stroke-width: 1.3; fill: none; stroke-dasharray: 7 4; marker-end: url(#arw-open); }
+      .lbl { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+      .st  { font: italic 400 10px Arial, Helvetica, sans-serif; fill: #333333; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1300" height="1420"/>
+  <rect class="frame" x="12" y="12" width="1276" height="1396"/>
+  <text class="title" x="650" y="48">Activity Diagram — Authentication and Session Security</text>
+
+  <circle class="node-start" cx="640" cy="120" r="11"/>
+  <rect class="action" x="535" y="165" width="210" height="50" rx="6"/>
+  <text class="action-text" x="640" y="190">Open Login Page</text>
+  <path class="flow" d="M640,131 L640,165"/>
+  <rect class="action" x="535" y="255" width="210" height="50" rx="6"/>
+  <text class="action-text" x="640" y="272.5">Submit Email</text>
+  <text class="action-text" x="640" y="287.5">and Password</text>
+  <path class="flow" d="M640,215 L640,255"/>
+  <polygon class="decision" points="640,343 725,385 640,427 555,385"/>
+  <text class="decision-text" x="640" y="378.5">Within rate</text>
+  <text class="decision-text" x="640" y="391.5">limit?</text>
+  <path class="flow" d="M640,305 L640,343"/>
+  <text class="st" x="755" y="425">20 attempts / 15 min</text>
+  <rect class="action-grey" x="935" y="360" width="210" height="50" rx="6"/>
+  <text class="action-text" x="1040" y="377.5">Block: Too Many</text>
+  <text class="action-text" x="1040" y="392.5">Attempts</text>
+  <path class="flow" d="M725,385 L935,385"/>
+  <text class="lbl" x="800" y="375">No</text>
+  <path class="alt" d="M1040,360 L1040,280 L745,280"/>
+  <text class="lbl" x="870" y="270">Try again later</text>
+  <rect class="action" x="535" y="465" width="210" height="50" rx="6"/>
+  <text class="action-text" x="640" y="482.5">Find User by Email,</text>
+  <text class="action-text" x="640" y="497.5">Compare bcrypt Hash</text>
+  <path class="flow" d="M640,427 L640,465"/>
+  <text class="lbl" x="658" y="450">Yes</text>
+  <polygon class="decision" points="640,553 725,595 640,637 555,595"/>
+  <text class="decision-text" x="640" y="588.5">Credentials</text>
+  <text class="decision-text" x="640" y="601.5">valid?</text>
+  <path class="flow" d="M640,515 L640,553"/>
+  <polygon class="decision" points="640,673 725,715 640,757 555,715"/>
+  <text class="decision-text" x="640" y="708.5">Account</text>
+  <text class="decision-text" x="640" y="721.5">active?</text>
+  <path class="flow" d="M640,637 L640,673"/>
+  <text class="lbl" x="658" y="658">Yes</text>
+  <rect class="terminal" x="925" y="694" width="230" height="42" rx="21"/>
+  <text class="terminal-text" x="1040" y="715">ACCOUNT DISABLED (403)</text>
+  <path class="flow" d="M725,715 L925,715"/>
+  <text class="lbl" x="800" y="705">No</text>
+  <rect class="action" x="535" y="795" width="210" height="50" rx="6"/>
+  <text class="action-text" x="640" y="812.5">Sign JWT (id, role),</text>
+  <text class="action-text" x="640" y="827.5">Save lastLoginAt</text>
+  <path class="flow" d="M640,757 L640,795"/>
+  <text class="lbl" x="658" y="780">Yes</text>
+  <rect class="action" x="515" y="885" width="250" height="50" rx="6"/>
+  <text class="action-text" x="640" y="902.5">Load Role-Based Menu</text>
+  <text class="action-text" x="640" y="917.5">(Admin / Doctor / Staff / Patient)</text>
+  <path class="flow" d="M640,845 L640,885"/>
+  <rect class="action" x="535" y="975" width="210" height="50" rx="6"/>
+  <text class="action-text" x="640" y="1000">Redirect to Dashboard</text>
+  <path class="flow" d="M640,935 L640,975"/>
+  <rect class="action" x="515" y="1065" width="250" height="50" rx="6"/>
+  <text class="action-text" x="640" y="1082.5">Each API Call: protect()</text>
+  <text class="action-text" x="640" y="1097.5">verifies Bearer JWT</text>
+  <path class="flow" d="M640,1025 L640,1065"/>
+  <polygon class="decision" points="640,1153 725,1195 640,1237 555,1195"/>
+  <text class="decision-text" x="640" y="1188.5">Token valid and</text>
+  <text class="decision-text" x="640" y="1201.5">role authorised?</text>
+  <path class="flow" d="M640,1115 L640,1153"/>
+  <rect class="terminal" x="920" y="1174" width="240" height="42" rx="21"/>
+  <text class="terminal-text" x="1040" y="1195">401 / 403 — LOGIN AGAIN</text>
+  <path class="flow" d="M725,1195 L920,1195"/>
+  <text class="lbl" x="800" y="1185">No</text>
+  <rect class="action" x="535" y="1270" width="210" height="50" rx="6"/>
+  <text class="action-text" x="640" y="1295">Serve Request</text>
+  <path class="flow" d="M640,1237 L640,1270"/>
+  <text class="lbl" x="658" y="1255">Yes</text>
+  <circle class="node-end-o" cx="640" cy="1365" r="13"/>
+  <circle class="node-end-i" cx="640" cy="1365" r="8"/>
+  <path class="flow" d="M640,1320 L640,1352"/>
+  <rect class="action-grey" x="155" y="570" width="190" height="50" rx="6"/>
+  <text class="action-text" x="250" y="595">Display Error</text>
+  <path class="flow" d="M555,595 L345,595"/>
+  <text class="lbl" x="470" y="585">No</text>
+  <polygon class="decision" points="250,665 330,705 250,745 170,705"/>
+  <text class="decision-text" x="250" y="698.5">Forgot</text>
+  <text class="decision-text" x="250" y="711.5">password?</text>
+  <path class="flow" d="M250,620 L250,665"/>
+  <path class="alt" d="M170,705 L70,705 L70,290 L535,290"/>
+  <text class="lbl" x="70" y="500">Retry</text>
+  <rect class="action" x="150" y="785" width="200" height="50" rx="6"/>
+  <text class="action-text" x="250" y="810">Request Reset Link</text>
+  <path class="flow" d="M250,745 L250,785"/>
+  <text class="lbl" x="268" y="768">Yes</text>
+  <rect class="action" x="140" y="880" width="220" height="50" rx="6"/>
+  <text class="action-text" x="250" y="897.5">Email One-time Link</text>
+  <text class="action-text" x="250" y="912.5">(SHA-256 hashed, 30 min)</text>
+  <path class="flow" d="M250,835 L250,880"/>
+  <text class="st" x="250" y="945">same reply whether or not the email exists</text>
+  <rect class="action" x="150" y="985" width="200" height="50" rx="6"/>
+  <text class="action-text" x="250" y="1002.5">Choose New Password</text>
+  <text class="action-text" x="250" y="1017.5">(min 6 characters)</text>
+  <path class="flow" d="M250,930 L250,985"/>
+  <polygon class="decision" points="250,1075 330,1115 250,1155 170,1115"/>
+  <text class="decision-text" x="250" y="1108.5">Token valid,</text>
+  <text class="decision-text" x="250" y="1121.5">not expired?</text>
+  <path class="flow" d="M250,1035 L250,1075"/>
+  <path class="alt" d="M170,1115 L100,1115 L100,820 L150,820"/>
+  <text class="lbl" x="100" y="980">Request again</text>
+  <rect class="action" x="140" y="1190" width="220" height="50" rx="6"/>
+  <text class="action-text" x="250" y="1207.5">Save New Password,</text>
+  <text class="action-text" x="250" y="1222.5">Log auth.password.reset</text>
+  <path class="flow" d="M250,1155 L250,1190"/>
+  <text class="lbl" x="268" y="1172">Yes</text>
+  <rect class="terminal" x="150" y="1289" width="200" height="42" rx="21"/>
+  <text class="terminal-text" x="250" y="1310">RETURN TO LOGIN</text>
+  <path class="flow" d="M250,1240 L250,1289"/>
+</svg>

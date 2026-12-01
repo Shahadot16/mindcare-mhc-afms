@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1640" viewBox="0 0 1360 1640">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .part-line { stroke: #999999; stroke-width: 1.1; stroke-dasharray: 6 5; }
+      .part-text { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .action      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .action-grey { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .action-text { font: 400 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .decision      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .decision-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .terminal      { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .terminal-text { font: 700 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .bar        { fill: #000000; }
+      .node-start { fill: #000000; }
+      .node-end-o { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .node-end-i { fill: #000000; }
+      .flow { stroke: #000000; stroke-width: 1.5; fill: none; marker-end: url(#arw); }
+      .alt  { stroke: #000000; stroke-width: 1.3; fill: none; stroke-dasharray: 7 4; marker-end: url(#arw-open); }
+      .lbl { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+      .st  { font: italic 400 10px Arial, Helvetica, sans-serif; fill: #333333; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1360" height="1640"/>
+  <rect class="frame" x="12" y="12" width="1336" height="1616"/>
+  <text class="title" x="680" y="48">Activity Diagram — Billing and Payment</text>
+
+  <text class="part-text" x="230" y="100">Billing Staff</text>
+  <text class="part-text" x="650" y="100">System</text>
+  <text class="part-text" x="1090" y="100">Patient</text>
+  <line class="part-line" x1="440" y1="115" x2="440" y2="1610"/>
+  <line class="part-line" x1="860" y1="115" x2="860" y2="1610"/>
+  <circle class="node-start" cx="230" cy="145" r="11"/>
+  <rect class="action" x="130" y="186" width="200" height="48" rx="6"/>
+  <text class="action-text" x="230" y="210">Open Unbilled Visits</text>
+  <path class="flow" d="M230,156 L230,186"/>
+  <rect class="action" x="130" y="276" width="200" height="48" rx="6"/>
+  <text class="action-text" x="230" y="300">Select Completed Visit</text>
+  <path class="flow" d="M230,234 L230,276"/>
+  <rect class="action" x="535" y="274" width="230" height="52" rx="6"/>
+  <text class="action-text" x="650" y="292.5">Add Consultation Fee +</text>
+  <text class="action-text" x="650" y="307.5">Accepted / Completed Tests</text>
+  <path class="flow" d="M330,300 L535,300"/>
+  <polygon class="decision" points="650,367 745,410 650,453 555,410"/>
+  <text class="decision-text" x="650" y="403.5">Completed visit with</text>
+  <text class="decision-text" x="650" y="416.5">same doctor ≤ 2 months?</text>
+  <path class="flow" d="M650,326 L650,367"/>
+  <rect class="action" x="550" y="491" width="200" height="48" rx="6"/>
+  <text class="action-text" x="650" y="507.5">Apply 40% Follow-up</text>
+  <text class="action-text" x="650" y="522.5">Discount</text>
+  <path class="flow" d="M650,453 L650,491"/>
+  <text class="lbl" x="668" y="474">Yes</text>
+  <polygon class="decision" points="650,580 670,600 650,620 630,600"/>
+  <path class="flow" d="M650,539 L650,580"/>
+  <path class="flow" d="M745,410 L815,410 L815,600 L670,600"/>
+  <text class="lbl" x="790" y="400">No</text>
+  <rect class="action" x="535" y="664" width="230" height="52" rx="6"/>
+  <text class="action-text" x="650" y="682.5">Create Invoice (Unpaid),</text>
+  <text class="action-text" x="650" y="697.5">Mark Visit Billed</text>
+  <path class="flow" d="M650,620 L650,664"/>
+  <text class="st" x="800" y="732">audit: invoice.generate</text>
+  <rect class="action" x="550" y="756" width="200" height="48" rx="6"/>
+  <text class="action-text" x="650" y="772.5">Notify Patient,</text>
+  <text class="action-text" x="650" y="787.5">Email Bill</text>
+  <path class="flow" d="M650,716 L650,756"/>
+  <rect class="action" x="995" y="756" width="190" height="48" rx="6"/>
+  <text class="action-text" x="1090" y="780">Open Invoice</text>
+  <path class="flow" d="M750,780 L995,780"/>
+  <rect class="action" x="975" y="844" width="230" height="52" rx="6"/>
+  <text class="action-text" x="1090" y="862.5">Choose Method</text>
+  <text class="action-text" x="1090" y="877.5">(Card / bKash / Nagad / Rocket)</text>
+  <path class="flow" d="M1090,804 L1090,844"/>
+  <polygon class="decision" points="1090,934 1160,970 1090,1006 1020,970"/>
+  <text class="decision-text" x="1090" y="970">Card?</text>
+  <path class="flow" d="M1090,896 L1090,934"/>
+  <rect class="action" x="885" y="1034" width="190" height="52" rx="6"/>
+  <text class="action-text" x="980" y="1052.5">Enter Card No., Name,</text>
+  <text class="action-text" x="980" y="1067.5">Expiry, CVV</text>
+  <path class="flow" d="M1020,970 L980,970 L980,1034"/>
+  <text class="lbl" x="1000" y="960">Yes</text>
+  <rect class="action" x="1105" y="1034" width="190" height="52" rx="6"/>
+  <text class="action-text" x="1200" y="1052.5">Enter 11-digit Wallet</text>
+  <text class="action-text" x="1200" y="1067.5">Number and PIN</text>
+  <path class="flow" d="M1160,970 L1200,970 L1200,1034"/>
+  <text class="lbl" x="1180" y="960">No</text>
+  <path class="flow" d="M980,1086 L980,1110" style="marker-end:none"/>
+  <path class="flow" d="M1200,1086 L1200,1110" style="marker-end:none"/>
+  <path class="flow" d="M650,1110 L1200,1110" style="marker-end:none"/>
+  <polygon class="decision" points="650,1135 730,1175 650,1215 570,1175"/>
+  <text class="decision-text" x="650" y="1168.5">Details</text>
+  <text class="decision-text" x="650" y="1181.5">valid?</text>
+  <path class="flow" d="M650,1110 L650,1135"/>
+  <path class="alt" d="M730,1175 L1325,1175 L1325,870 L1205,870"/>
+  <text class="lbl" x="1000" y="1165">No — show validation error</text>
+  <polygon class="decision" points="650,1255 735,1295 650,1335 565,1295"/>
+  <text class="decision-text" x="650" y="1288.5">Invoice still</text>
+  <text class="decision-text" x="650" y="1301.5">Unpaid?</text>
+  <path class="flow" d="M650,1215 L650,1255"/>
+  <text class="lbl" x="668" y="1236">Yes</text>
+  <text class="st" x="810" y="1300">atomic findOneAndUpdate</text>
+  <rect class="terminal" x="145" y="1274" width="170" height="42" rx="21"/>
+  <text class="terminal-text" x="230" y="1295">ALREADY PAID</text>
+  <path class="flow" d="M565,1295 L315,1295"/>
+  <text class="lbl" x="470" y="1285">No</text>
+  <rect class="action" x="530" y="1374" width="240" height="52" rx="6"/>
+  <text class="action-text" x="650" y="1392.5">Mark Paid, Save Payment</text>
+  <text class="action-text" x="650" y="1407.5">(masked ref, transaction id)</text>
+  <path class="flow" d="M650,1335 L650,1374"/>
+  <text class="lbl" x="668" y="1356">Yes</text>
+  <rect class="action" x="530" y="1469" width="240" height="52" rx="6"/>
+  <text class="action-text" x="650" y="1487.5">Email Receipt, Notify Staff,</text>
+  <text class="action-text" x="650" y="1502.5">Log payment.receive</text>
+  <path class="flow" d="M650,1426 L650,1469"/>
+  <rect class="action" x="990" y="1471" width="200" height="48" rx="6"/>
+  <text class="action-text" x="1090" y="1495">View / Print Receipt</text>
+  <path class="flow" d="M770,1495 L990,1495"/>
+  <circle class="node-end-o" cx="1090" cy="1575" r="13"/>
+  <circle class="node-end-i" cx="1090" cy="1575" r="8"/>
+  <path class="flow" d="M1090,1519 L1090,1562"/>
+</svg>

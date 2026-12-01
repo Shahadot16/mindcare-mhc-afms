@@ -195,7 +195,3 @@ Mental Health Care AFMS/
 Socket events: `notification`, `chat:message`, `chat:typing`, `chat:read`, and for video calls `call:join`, `call:admit`, `call:ready`, `call:signal` (offer / answer / ICE), `call:state`, `call:end`, `call:leave`.
 
 Optional TURN server for strict networks (`backend/.env`): `TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL`.
-
-## Original authors (ASP.NET version)
-
-Md Jawadur Rafid, Nabid Ahamed Noushad, Taif Tanjil Srabon, Maisha Tabassum.

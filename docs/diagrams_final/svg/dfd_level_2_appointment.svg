@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1700" viewBox="0 0 1640 1700">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .entity      { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .entity-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .entity-big  { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process      { fill: #ffffff; stroke: #000000; stroke-width: 1.7; }
+      .process-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-big  { font: 700 15px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-no   { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-st   { font: 400 10px Arial, Helvetica, sans-serif; fill: #333333; text-anchor: middle; dominant-baseline: middle; }
+      .pline        { stroke: #000000; stroke-width: 1.3; }
+      .store      { fill: #f7f7f7; stroke: #000000; stroke-width: 1.4; }
+      .store-id   { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .store-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: start; }
+      .flow { stroke: #000000; stroke-width: 1.3; fill: none; marker-end: url(#arw); }
+      .lbl  { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1640" height="1700"/>
+  <rect class="frame" x="12" y="12" width="1616" height="1676"/>
+  <text class="title" x="820" y="48">DFD Level 2 — Appointment and Consultation (Process 3.0)</text>
+
+  <circle class="process" cx="560" cy="200" r="84"/>
+  <text class="process-no" x="560" y="174">3.1</text>
+  <text class="process-text" x="560" y="197">Check Slot</text>
+  <text class="process-text" x="560" y="211">and Book</text>
+  <text class="process-st" x="560" y="226">Pending</text>
+  <circle class="process" cx="560" cy="410" r="84"/>
+  <text class="process-no" x="560" y="384">3.2</text>
+  <text class="process-text" x="560" y="407">Approve or</text>
+  <text class="process-text" x="560" y="421">Cancel Visit</text>
+  <text class="process-st" x="560" y="436">Approved / Cancelled</text>
+  <circle class="process" cx="560" cy="620" r="84"/>
+  <text class="process-no" x="560" y="601">3.3</text>
+  <text class="process-text" x="560" y="624">Conduct Visit</text>
+  <text class="process-st" x="560" y="639">In-person / Video call</text>
+  <circle class="process" cx="560" cy="830" r="84"/>
+  <text class="process-no" x="560" y="804">3.4</text>
+  <text class="process-text" x="560" y="827">Record Diagnosis</text>
+  <text class="process-text" x="560" y="841">and Prescription</text>
+  <text class="process-st" x="560" y="856">Completed</text>
+  <circle class="process" cx="560" cy="1040" r="84"/>
+  <text class="process-no" x="560" y="1014">3.5</text>
+  <text class="process-text" x="560" y="1037">Suggest and</text>
+  <text class="process-text" x="560" y="1051">Respond to Tests</text>
+  <text class="process-st" x="560" y="1066">Suggested / Accepted</text>
+  <circle class="process" cx="560" cy="1250" r="84"/>
+  <text class="process-no" x="560" y="1224">3.6</text>
+  <text class="process-text" x="560" y="1247">Process</text>
+  <text class="process-text" x="560" y="1261">Lab Tests</text>
+  <text class="process-st" x="560" y="1276">Test Completed</text>
+  <circle class="process" cx="560" cy="1460" r="84"/>
+  <text class="process-no" x="560" y="1434">3.7</text>
+  <text class="process-text" x="560" y="1457">Notify and Hand</text>
+  <text class="process-text" x="560" y="1471">Over to Billing</text>
+  <text class="process-st" x="560" y="1486">Ready to bill</text>
+  <path class="flow" d="M560,284 L560,326"/>
+  <path class="flow" d="M560,494 L560,536"/>
+  <path class="flow" d="M560,704 L560,746"/>
+  <path class="flow" d="M560,914 L560,956"/>
+  <path class="flow" d="M560,1124 L560,1166"/>
+  <path class="flow" d="M560,1334 L560,1376"/>
+  <rect class="entity" x="70" y="165" width="220" height="70"/>
+  <text class="entity-text" x="180" y="200">Patient</text>
+  <rect class="entity" x="70" y="375" width="220" height="70"/>
+  <text class="entity-text" x="180" y="410">Front Desk Staff</text>
+  <rect class="entity" x="70" y="690" width="220" height="70"/>
+  <text class="entity-text" x="180" y="725">Doctor</text>
+  <rect class="entity" x="70" y="1005" width="220" height="70"/>
+  <text class="entity-text" x="180" y="1040">Patient</text>
+  <rect class="entity" x="70" y="1215" width="220" height="70"/>
+  <text class="entity-text" x="180" y="1250">Lab Staff</text>
+  <path class="flow" d="M290,200 L476,200"/>
+  <text class="lbl" x="383" y="186">Doctor, date, slot, mode</text>
+  <path class="flow" d="M290,410 L476,410"/>
+  <text class="lbl" x="383" y="396">Approve / cancel</text>
+  <path class="flow" d="M290,710 L480.3,646.6"/>
+  <text class="lbl" x="365.2" y="649.3">Admit patient,</text>
+  <text class="lbl" x="365.2" y="663.3">WebRTC call</text>
+  <path class="flow" d="M290,740 L480.3,803.4"/>
+  <text class="lbl" x="365.2" y="790.7">Diagnosis, prescription,</text>
+  <text class="lbl" x="365.2" y="804.7">follow-up date, tests</text>
+  <path class="flow" d="M290,1040 L476,1040"/>
+  <text class="lbl" x="383" y="1026">Accept / reject test</text>
+  <path class="flow" d="M290,1250 L476,1250"/>
+  <text class="lbl" x="383" y="1236">Test result</text>
+  <rect class="store" x="1000" y="82" width="400" height="56"/>
+  <line class="store" x1="1046" y1="82" x2="1046" y2="138"/>
+  <text class="store-id" x="1023" y="110">D1</text>
+  <text class="store-text" x="1058" y="106">User Database</text>
+  <text class="store-text" x="1058" y="123">doctor schedule, video hours, fee</text>
+  <rect class="store" x="1000" y="222" width="400" height="56"/>
+  <line class="store" x1="1046" y1="222" x2="1046" y2="278"/>
+  <text class="store-id" x="1023" y="250">D3</text>
+  <text class="store-text" x="1058" y="246">Clinic Configuration</text>
+  <text class="store-text" x="1058" y="263">doctor_leaves</text>
+  <rect class="store" x="1000" y="442" width="400" height="56"/>
+  <line class="store" x1="1046" y1="442" x2="1046" y2="498"/>
+  <text class="store-id" x="1023" y="470">D2</text>
+  <text class="store-text" x="1058" y="466">Appointment DB</text>
+  <text class="store-text" x="1058" y="483">appointments (unique doctor + slot)</text>
+  <rect class="store" x="1000" y="932" width="400" height="56"/>
+  <line class="store" x1="1046" y1="932" x2="1046" y2="988"/>
+  <text class="store-id" x="1023" y="960">D3</text>
+  <text class="store-text" x="1058" y="956">Clinic Configuration</text>
+  <text class="store-text" x="1058" y="973">medical_tests (name, price)</text>
+  <rect class="store" x="1000" y="1122" width="400" height="56"/>
+  <line class="store" x1="1046" y1="1122" x2="1046" y2="1178"/>
+  <text class="store-id" x="1023" y="1150">D2</text>
+  <text class="store-text" x="1058" y="1146">Appointment DB</text>
+  <text class="store-text" x="1058" y="1163">diagnosis, prescription, tests[]</text>
+  <rect class="store" x="1000" y="1372" width="400" height="56"/>
+  <line class="store" x1="1046" y1="1372" x2="1046" y2="1428"/>
+  <text class="store-id" x="1023" y="1400">D7</text>
+  <text class="store-text" x="1058" y="1396">Communication DB</text>
+  <text class="store-text" x="1058" y="1413">notifications (Socket.io)</text>
+  <circle class="process" cx="1200" cy="1590" r="70"/>
+  <text class="process-no" x="1200" y="1571">5.0</text>
+  <text class="process-text" x="1200" y="1594">Billing and</text>
+  <text class="process-text" x="1200" y="1608">Payment</text>
+  <path class="flow" d="M1000,110 L642.3,183.2"/>
+  <text class="lbl" x="861.1" y="134.6">Working days and hours</text>
+  <path class="flow" d="M1000,250 L643.5,209.5"/>
+  <text class="lbl" x="851.7" y="217.7">Leave days</text>
+  <path class="flow" d="M632.7,242.1 L1000,455"/>
+  <text class="lbl" x="836.3" y="340.6">Save booking</text>
+  <path class="flow" d="M643.2,421.3 L1000,470"/>
+  <text class="lbl" x="821.6" y="431.7">Update status, free slot</text>
+  <path class="flow" d="M640.3,595.4 L1000,485"/>
+  <text class="lbl" x="830.2" y="554.2">Call start / end, duration</text>
+  <path class="flow" d="M629,877.9 L1000,1135"/>
+  <text class="lbl" x="744.5" y="1018.4">Save diagnosis and notes</text>
+  <path class="flow" d="M1000,960 L642.6,1025"/>
+  <text class="lbl" x="936.3" y="954.5">Test catalogue and price</text>
+  <path class="flow" d="M641.5,1060.4 L1000,1150"/>
+  <text class="lbl" x="830.7" y="1119.2">Test status</text>
+  <path class="flow" d="M642.5,1234.1 L1000,1165"/>
+  <text class="lbl" x="831.2" y="1217.5">Result, completed at</text>
+  <path class="flow" d="M643.2,1448.7 L1000,1400"/>
+  <text class="lbl" x="821.6" y="1395.3">Notify patient,</text>
+  <text class="lbl" x="821.6" y="1409.3">doctor and staff</text>
+  <path class="flow" d="M641.9,1478.7 L1130,1590"/>
+  <text class="lbl" x="885.9" y="1550.3">Completed, unbilled visit</text>
+</svg>

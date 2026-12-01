@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1380" viewBox="0 0 1800 1380">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .boundary      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .boundary-text { font: 700 14px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .uc      { fill: #ffffff; stroke: #000000; stroke-width: 1.4; }
+      .uc-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .actor      { fill: none; stroke: #000000; stroke-width: 1.6; }
+      .actor-head { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .actor-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .assoc   { stroke: #000000; stroke-width: 1.1; fill: none; }
+      .gen     { stroke: #000000; stroke-width: 1.2; fill: none; }
+      .gen-end { stroke: #000000; stroke-width: 1.2; fill: none; marker-end: url(#tri); }
+      .include { stroke: #000000; stroke-width: 1.1; fill: none; stroke-dasharray: 6 4; marker-end: url(#arw-open); }
+      .stereo  { font: italic 400 10px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1800" height="1380"/>
+  <rect class="frame" x="12" y="12" width="1776" height="1356"/>
+  <text class="title" x="900" y="48">MindCare Use Case Diagram</text>
+
+  <rect class="boundary" x="330" y="230" width="1140" height="1090"/>
+  <text class="boundary-text" x="450" y="256">MindCare System</text>
+  <circle class="actor-head" cx="900" cy="84" r="14"/>
+  <line class="actor" x1="900" y1="98" x2="900" y2="134"/>
+  <line class="actor" x1="878" y1="112" x2="922" y2="112"/>
+  <line class="actor" x1="900" y1="134" x2="882" y2="162"/>
+  <line class="actor" x1="900" y1="134" x2="918" y2="162"/>
+  <text class="actor-text" x="900" y="184">Registered User</text>
+  <circle class="actor-head" cx="170" cy="362" r="14"/>
+  <line class="actor" x1="170" y1="376" x2="170" y2="412"/>
+  <line class="actor" x1="148" y1="390" x2="192" y2="390"/>
+  <line class="actor" x1="170" y1="412" x2="152" y2="440"/>
+  <line class="actor" x1="170" y1="412" x2="188" y2="440"/>
+  <text class="actor-text" x="170" y="462">Patient</text>
+  <circle class="actor-head" cx="1630" cy="362" r="14"/>
+  <line class="actor" x1="1630" y1="376" x2="1630" y2="412"/>
+  <line class="actor" x1="1608" y1="390" x2="1652" y2="390"/>
+  <line class="actor" x1="1630" y1="412" x2="1612" y2="440"/>
+  <line class="actor" x1="1630" y1="412" x2="1648" y2="440"/>
+  <text class="actor-text" x="1630" y="462">Doctor</text>
+  <circle class="actor-head" cx="170" cy="1031" r="14"/>
+  <line class="actor" x1="170" y1="1045" x2="170" y2="1081"/>
+  <line class="actor" x1="148" y1="1059" x2="192" y2="1059"/>
+  <line class="actor" x1="170" y1="1081" x2="152" y2="1109"/>
+  <line class="actor" x1="170" y1="1081" x2="188" y2="1109"/>
+  <text class="actor-text" x="170" y="1131">Staff</text>
+  <circle class="actor-head" cx="1630" cy="1031" r="14"/>
+  <line class="actor" x1="1630" y1="1045" x2="1630" y2="1081"/>
+  <line class="actor" x1="1608" y1="1059" x2="1652" y2="1059"/>
+  <line class="actor" x1="1630" y1="1081" x2="1612" y2="1109"/>
+  <line class="actor" x1="1630" y1="1081" x2="1648" y2="1109"/>
+  <text class="actor-text" x="1630" y="1131">Admin</text>
+  <path class="gen" d="M170,348 L170,120"/>
+  <path class="gen-end" d="M148,1059 L80,1059 L80,120 L872,120"/>
+  <path class="gen" d="M1630,348 L1630,120"/>
+  <path class="gen-end" d="M1652,1059 L1720,1059 L1720,120 L928,120"/>
+  <path class="assoc" d="M900,196 L537.1,288"/>
+  <path class="assoc" d="M900,196 L727.4,283.5"/>
+  <path class="assoc" d="M900,196 L900,281"/>
+  <path class="assoc" d="M900,196 L1072.6,283.5"/>
+  <path class="assoc" d="M900,196 L1262.9,288"/>
+  <path class="assoc" d="M192,390 L796,371.2"/>
+  <path class="assoc" d="M1608,390 L1004,371.2"/>
+  <path class="assoc" d="M192,390 L797.8,422.5"/>
+  <path class="assoc" d="M1608,390 L1002.2,422.5"/>
+  <path class="assoc" d="M192,390 L433,470"/>
+  <path class="assoc" d="M192,390 L433,532"/>
+  <path class="assoc" d="M192,390 L433,594"/>
+  <path class="assoc" d="M192,390 L433,656"/>
+  <path class="assoc" d="M192,390 L433,718"/>
+  <path class="assoc" d="M192,390 L433,780"/>
+  <path class="assoc" d="M192,390 L433,842"/>
+  <path class="assoc" d="M192,390 L433,904"/>
+  <path class="assoc" d="M192,1059 L433,904"/>
+  <path class="assoc" d="M192,1059 L433,966"/>
+  <path class="assoc" d="M192,1059 L433,1028"/>
+  <path class="assoc" d="M192,1059 L433,1090"/>
+  <path class="assoc" d="M192,1059 L433,1152"/>
+  <path class="assoc" d="M1608,390 L1367,470"/>
+  <path class="assoc" d="M1608,390 L1367,532"/>
+  <path class="assoc" d="M1608,390 L1367,594"/>
+  <path class="assoc" d="M1608,390 L1367,656"/>
+  <path class="assoc" d="M1608,390 L1367,718"/>
+  <path class="assoc" d="M1608,390 L1367,780"/>
+  <path class="assoc" d="M1608,1059 L1367,780"/>
+  <path class="assoc" d="M1608,390 L1367,842"/>
+  <path class="assoc" d="M1608,1059 L1367,842"/>
+  <path class="assoc" d="M1608,390 L1367,904"/>
+  <path class="assoc" d="M1608,1059 L1367,904"/>
+  <path class="assoc" d="M1608,1059 L1367,966"/>
+  <path class="assoc" d="M1608,1059 L1367,1028"/>
+  <path class="assoc" d="M1608,1059 L1367,1090"/>
+  <path class="assoc" d="M1608,1059 L1367,1152"/>
+  <path class="assoc" d="M1608,1059 L1367,1214"/>
+  <path class="assoc" d="M1608,1059 L1367,1276"/>
+  <path class="assoc" d="M192,1059 L795,1059"/>
+  <path class="assoc" d="M1608,1059 L1005,1059"/>
+  <path class="include" d="M657,594 L795,594"/>
+  <text class="stereo" x="726" y="587">«include»</text>
+  <path class="include" d="M657,780 L795,780"/>
+  <text class="stereo" x="726" y="773">«include»</text>
+  <path class="include" d="M1196.4,883.5 L957.5,800.1"/>
+  <text class="stereo" x="1077" y="834.8">«include»</text>
+  <path class="include" d="M657,842 L795,842"/>
+  <text class="stereo" x="726" y="835">«include»</text>
+  <path class="include" d="M1196.4,945.5 L957.5,862.1"/>
+  <text class="stereo" x="1077" y="896.8">«include»</text>
+  <ellipse class="uc" cx="470" cy="305" rx="95" ry="24"/>
+  <text class="uc-text" x="470" y="305">Login</text>
+  <ellipse class="uc" cx="685" cy="305" rx="95" ry="24"/>
+  <text class="uc-text" x="685" y="305">Reset Password</text>
+  <ellipse class="uc" cx="900" cy="305" rx="95" ry="24"/>
+  <text class="uc-text" x="900" y="305">View Dashboard</text>
+  <ellipse class="uc" cx="1115" cy="305" rx="95" ry="24"/>
+  <text class="uc-text" x="1115" y="305">View Notifications</text>
+  <ellipse class="uc" cx="1330" cy="305" rx="95" ry="24"/>
+  <text class="uc-text" x="1330" y="305">Update Profile</text>
+  <ellipse class="uc" cx="900" cy="368" rx="105" ry="24"/>
+  <text class="uc-text" x="900" y="368">Join Video Consultation</text>
+  <ellipse class="uc" cx="900" cy="428" rx="105" ry="24"/>
+  <text class="uc-text" x="900" y="428">Chat (Doctor ↔ Patient)</text>
+  <ellipse class="uc" cx="545" cy="470" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="470">Register Account</text>
+  <ellipse class="uc" cx="545" cy="532" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="532">Browse Doctors and Slots</text>
+  <ellipse class="uc" cx="545" cy="594" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="594">Book Appointment</text>
+  <ellipse class="uc" cx="545" cy="656" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="656">Accept / Reject Lab Test</text>
+  <ellipse class="uc" cx="545" cy="718" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="718">Log Daily Mood</text>
+  <ellipse class="uc" cx="545" cy="780" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="780">Take PHQ-9 / GAD-7</text>
+  <ellipse class="uc" cx="545" cy="842" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="842">Pay Invoice</text>
+  <ellipse class="uc" cx="545" cy="904" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="904">Cancel Appointment</text>
+  <ellipse class="uc" cx="545" cy="966" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="966">Approve Appointment</text>
+  <ellipse class="uc" cx="545" cy="1028" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="1028">View All Appointments</text>
+  <ellipse class="uc" cx="545" cy="1090" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="1090">Record Lab Test Result</text>
+  <ellipse class="uc" cx="545" cy="1152" rx="112" ry="24"/>
+  <text class="uc-text" x="545" y="1152">Generate Invoice</text>
+  <ellipse class="uc" cx="1255" cy="470" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="470">View Daily Schedule</text>
+  <ellipse class="uc" cx="1255" cy="532" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="532">Admit Patient to Video Call</text>
+  <ellipse class="uc" cx="1255" cy="594" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="594">Record Diagnosis and Prescription</text>
+  <ellipse class="uc" cx="1255" cy="656" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="656">Suggest Lab Tests</text>
+  <ellipse class="uc" cx="1255" cy="718" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="718">Mark Video No-show</text>
+  <ellipse class="uc" cx="1255" cy="780" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="780">Review Risk Alert</text>
+  <ellipse class="uc" cx="1255" cy="842" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="842">View Patient Record</text>
+  <ellipse class="uc" cx="1255" cy="904" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="904">Manage Doctor Leave</text>
+  <ellipse class="uc" cx="1255" cy="966" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="966">Manage Users</text>
+  <ellipse class="uc" cx="1255" cy="1028" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="1028">Set Doctor Schedule</text>
+  <ellipse class="uc" cx="1255" cy="1090" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="1090">Record Expenses</text>
+  <ellipse class="uc" cx="1255" cy="1152" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="1152">Generate and Pay Payroll</text>
+  <ellipse class="uc" cx="1255" cy="1214" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="1214">View Finance and P&amp;L</text>
+  <ellipse class="uc" cx="1255" cy="1276" rx="112" ry="24"/>
+  <text class="uc-text" x="1255" y="1276">View Audit Log</text>
+  <ellipse class="uc" cx="900" cy="1059" rx="105" ry="24"/>
+  <text class="uc-text" x="900" y="1059">Manage Test Catalogue</text>
+  <ellipse class="uc" cx="900" cy="594" rx="105" ry="24"/>
+  <text class="uc-text" x="900" y="594">Check Slot Availability</text>
+  <ellipse class="uc" cx="900" cy="780" rx="105" ry="24"/>
+  <text class="uc-text" x="900" y="780">Send Notification</text>
+  <ellipse class="uc" cx="900" cy="842" rx="105" ry="24"/>
+  <text class="uc-text" x="900" y="842">Write Audit Log</text>
+</svg>

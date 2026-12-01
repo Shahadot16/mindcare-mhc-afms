@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1634" height="1560" viewBox="0 0 1634 1560">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .lane-head      { fill: #e4e4e4; stroke: #000000; stroke-width: 1.4; }
+      .lane-head-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .lane           { fill: #ffffff; stroke: #9a9a9a; stroke-width: 0.9; }
+      .step       { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .step-text  { font: 400 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .decision      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .decision-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .terminal      { fill: #ffffff; stroke: #000000; stroke-width: 1.8; }
+      .terminal-text { font: 700 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .status      { fill: #f0f0f0; stroke: #000000; stroke-width: 1; stroke-dasharray: 5 3; }
+      .status-text { font: 400 10px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .audit      { fill: #ffffff; stroke: #555555; stroke-width: 1; stroke-dasharray: 1.5 2.5; }
+      .audit-text { font: italic 400 10px Arial, Helvetica, sans-serif; fill: #222222; text-anchor: middle; dominant-baseline: middle; }
+      .flow       { stroke: #000000; stroke-width: 1.6; fill: none; marker-end: url(#arw); }
+      .alt        { stroke: #000000; stroke-width: 1.4; fill: none; stroke-dasharray: 7 4; marker-end: url(#arw-open); }
+      .audit-line { stroke: #666666; stroke-width: 1; fill: none; stroke-dasharray: 1.5 2.5; marker-end: url(#arw-sm); }
+      .lbl        { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1634" height="1560"/>
+  <rect class="frame" x="12" y="12" width="1610" height="1536"/>
+  <text class="title" x="817" y="48">MindCare Swimlane Diagram</text>
+
+  <rect class="lane" x="40" y="144" width="222" height="1376"/>
+  <rect class="lane-head" x="40" y="90" width="222" height="54"/>
+  <text class="lane-head-text" x="151" y="117">Patient</text>
+  <rect class="lane" x="262" y="144" width="222" height="1376"/>
+  <rect class="lane-head" x="262" y="90" width="222" height="54"/>
+  <text class="lane-head-text" x="373" y="117">Front Desk Staff</text>
+  <rect class="lane" x="484" y="144" width="222" height="1376"/>
+  <rect class="lane-head" x="484" y="90" width="222" height="54"/>
+  <text class="lane-head-text" x="595" y="117">Doctor</text>
+  <rect class="lane" x="706" y="144" width="222" height="1376"/>
+  <rect class="lane-head" x="706" y="90" width="222" height="54"/>
+  <text class="lane-head-text" x="817" y="117">Lab Staff</text>
+  <rect class="lane" x="928" y="144" width="222" height="1376"/>
+  <rect class="lane-head" x="928" y="90" width="222" height="54"/>
+  <text class="lane-head-text" x="1039" y="117">Billing Staff</text>
+  <rect class="lane" x="1150" y="144" width="222" height="1376"/>
+  <rect class="lane-head" x="1150" y="90" width="222" height="54"/>
+  <text class="lane-head-text" x="1261" y="117">System / Audit</text>
+  <rect class="lane" x="1372" y="144" width="222" height="1376"/>
+  <rect class="lane-head" x="1372" y="90" width="222" height="54"/>
+  <text class="lane-head-text" x="1483" y="117">Final State</text>
+  <rect class="terminal" x="91" y="169" width="120" height="42" rx="21"/>
+  <text class="terminal-text" x="151" y="190">Start</text>
+  <rect class="step" x="65" y="244" width="172" height="52"/>
+  <text class="step-text" x="151" y="262.5">Book Appointment</text>
+  <text class="step-text" x="151" y="277.5">(in-person / video)</text>
+  <path class="flow" d="M151,211 L151,244"/>
+  <rect class="audit" x="1166" y="246" width="190" height="48"/>
+  <text class="audit-text" x="1261" y="263">Check slot, save Pending,</text>
+  <text class="audit-text" x="1261" y="277">notify Staff and Admin</text>
+  <path class="audit-line" d="M237,262 L1166,262"/>
+  <rect class="status" x="298" y="330" width="150" height="30"/>
+  <text class="status-text" x="373" y="345">PENDING</text>
+  <path class="flow" d="M237,280 L343,280 L343,330"/>
+  <rect class="step" x="287" y="394" width="172" height="52"/>
+  <text class="step-text" x="373" y="420">Review Booking</text>
+  <path class="flow" d="M373,360 L373,394"/>
+  <rect class="audit" x="1166" y="396" width="190" height="48"/>
+  <text class="audit-text" x="1261" y="413">Log appointment.approve,</text>
+  <text class="audit-text" x="1261" y="427">notify patient and doctor</text>
+  <path class="audit-line" d="M459,420 L1166,420"/>
+  <polygon class="decision" points="373,471 451,515 373,559 295,515"/>
+  <text class="decision-text" x="373" y="515">Approve?</text>
+  <path class="flow" d="M373,446 L373,471"/>
+  <rect class="terminal" x="1388" y="494" width="190" height="42" rx="21"/>
+  <text class="terminal-text" x="1483" y="515">CANCELLED</text>
+  <path class="alt" d="M451,515 L1388,515"/>
+  <text class="lbl" x="960" y="505">No — cancelled, slot freed</text>
+  <rect class="status" x="520" y="585" width="150" height="30"/>
+  <text class="status-text" x="595" y="600">APPROVED</text>
+  <path class="flow" d="M373,559 L373,600 L520,600"/>
+  <text class="lbl" x="389" y="578">Yes</text>
+  <rect class="step" x="509" y="654" width="172" height="52"/>
+  <text class="step-text" x="595" y="672.5">Conduct Visit</text>
+  <text class="step-text" x="595" y="687.5">(in-person / WebRTC call)</text>
+  <path class="flow" d="M595,615 L595,654"/>
+  <path class="alt" d="M681,680 L1483,680 L1483,536"/>
+  <text class="lbl" x="1150" y="670">Video no-show (after 10 min)</text>
+  <rect class="step" x="509" y="749" width="172" height="52"/>
+  <text class="step-text" x="595" y="767.5">Record Diagnosis,</text>
+  <text class="step-text" x="595" y="782.5">Prescription, Tests</text>
+  <path class="flow" d="M595,706 L595,749"/>
+  <rect class="audit" x="1166" y="751" width="190" height="48"/>
+  <text class="audit-text" x="1261" y="768">Notify patient (tests) and</text>
+  <text class="audit-text" x="1261" y="782">staff (visit ready to bill)</text>
+  <path class="audit-line" d="M681,775 L1166,775"/>
+  <rect class="status" x="520" y="835" width="150" height="30"/>
+  <text class="status-text" x="595" y="850">COMPLETED</text>
+  <path class="flow" d="M595,801 L595,835"/>
+  <polygon class="decision" points="595,896 673,940 595,984 517,940"/>
+  <text class="decision-text" x="595" y="933.5">Tests</text>
+  <text class="decision-text" x="595" y="946.5">suggested?</text>
+  <path class="flow" d="M595,865 L595,896"/>
+  <rect class="step" x="65" y="914" width="172" height="52"/>
+  <text class="step-text" x="151" y="932.5">Accept / Reject</text>
+  <text class="step-text" x="151" y="947.5">Suggested Tests</text>
+  <path class="flow" d="M517,940 L237,940"/>
+  <text class="lbl" x="470" y="930">Yes</text>
+  <polygon class="decision" points="151,991 229,1035 151,1079 73,1035"/>
+  <text class="decision-text" x="151" y="1035">Accepted?</text>
+  <path class="flow" d="M151,966 L151,991"/>
+  <rect class="step" x="731" y="1009" width="172" height="52"/>
+  <text class="step-text" x="817" y="1027.5">Run Test,</text>
+  <text class="step-text" x="817" y="1042.5">Record Result</text>
+  <path class="flow" d="M229,1035 L731,1035"/>
+  <text class="lbl" x="300" y="1025">Yes</text>
+  <rect class="step" x="953" y="1099" width="172" height="52"/>
+  <text class="step-text" x="1039" y="1117.5">Generate Invoice</text>
+  <text class="step-text" x="1039" y="1132.5">(40% follow-up discount)</text>
+  <path class="flow" d="M673,940 L1039,940 L1039,1099"/>
+  <text class="lbl" x="760" y="930">No</text>
+  <path class="flow" d="M903,1035 L1039,1035" style="marker-end:none"/>
+  <path class="alt" d="M151,1079 L151,1112 L953,1112"/>
+  <text class="lbl" x="600" y="1102">No — rejected tests are not billed</text>
+  <rect class="audit" x="1166" y="1101" width="190" height="48"/>
+  <text class="audit-text" x="1261" y="1118">Email bill,</text>
+  <text class="audit-text" x="1261" y="1132">notify patient</text>
+  <path class="audit-line" d="M1125,1125 L1166,1125"/>
+  <rect class="status" x="964" y="1185" width="150" height="30"/>
+  <text class="status-text" x="1039" y="1200">UNPAID</text>
+  <path class="flow" d="M1039,1151 L1039,1185"/>
+  <rect class="step" x="65" y="1254" width="172" height="52"/>
+  <text class="step-text" x="151" y="1272.5">Pay Invoice (Card /</text>
+  <text class="step-text" x="151" y="1287.5">bKash / Nagad / Rocket)</text>
+  <path class="flow" d="M1039,1215 L1039,1280 L237,1280"/>
+  <polygon class="decision" points="151,1336 229,1380 151,1424 73,1380"/>
+  <text class="decision-text" x="151" y="1373.5">Details</text>
+  <text class="decision-text" x="151" y="1386.5">valid?</text>
+  <path class="flow" d="M151,1306 L151,1336"/>
+  <path class="alt" d="M73,1380 L54,1380 L54,1280 L65,1280"/>
+  <text class="lbl" x="74" y="1368">No</text>
+  <rect class="terminal" x="1383" y="1359" width="200" height="42" rx="21"/>
+  <text class="terminal-text" x="1483" y="1380">PAID — VISIT CLOSED</text>
+  <path class="flow" d="M229,1380 L1383,1380"/>
+  <text class="lbl" x="700" y="1370">Yes — Unpaid → Paid (atomic, pay once)</text>
+  <rect class="audit" x="1166" y="1436" width="190" height="48"/>
+  <text class="audit-text" x="1261" y="1453">Email receipt, notify staff,</text>
+  <text class="audit-text" x="1261" y="1467">log payment.receive</text>
+  <path class="audit-line" d="M1261,1380 L1261,1436"/>
+</svg>

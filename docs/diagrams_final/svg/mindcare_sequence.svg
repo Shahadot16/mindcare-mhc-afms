@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1781" viewBox="0 0 1920 1781">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .obj      { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .obj-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .actor      { fill: none; stroke: #000000; stroke-width: 1.6; }
+      .actor-head { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .actor-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .life { stroke: #666666; stroke-width: 1.1; stroke-dasharray: 6 5; }
+      .call   { stroke: #000000; stroke-width: 1.4; fill: none; marker-end: url(#arw); }
+      .ret    { stroke: #000000; stroke-width: 1.2; fill: none; stroke-dasharray: 6 4; marker-end: url(#arw-open); }
+      .msg    { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+      .band      { stroke: #999999; stroke-width: 1; stroke-dasharray: 3 4; }
+      .band-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: start; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1920" height="1781"/>
+  <rect class="frame" x="12" y="12" width="1896" height="1757"/>
+  <text class="title" x="960" y="48">Sequence Diagram — Appointment to Payment Lifecycle</text>
+
+  <circle class="actor-head" cx="110" cy="94" r="14"/>
+  <line class="actor" x1="110" y1="108" x2="110" y2="144"/>
+  <line class="actor" x1="88" y1="122" x2="132" y2="122"/>
+  <line class="actor" x1="110" y1="144" x2="92" y2="172"/>
+  <line class="actor" x1="110" y1="144" x2="128" y2="172"/>
+  <text class="actor-text" x="110" y="186.5">Clinic User</text>
+  <text class="actor-text" x="110" y="201.5">(Patient / Staff / Doctor)</text>
+  <rect class="obj" x="232" y="100" width="176" height="54"/>
+  <text class="obj-text" x="320" y="127">React Client</text>
+  <rect class="obj" x="442" y="100" width="176" height="54"/>
+  <text class="obj-text" x="530" y="119.5">JWT Middleware /</text>
+  <text class="obj-text" x="530" y="134.5">Auth Controller</text>
+  <rect class="obj" x="652" y="100" width="176" height="54"/>
+  <text class="obj-text" x="740" y="119.5">Appointment</text>
+  <text class="obj-text" x="740" y="134.5">Controller</text>
+  <rect class="obj" x="862" y="100" width="176" height="54"/>
+  <text class="obj-text" x="950" y="119.5">Billing</text>
+  <text class="obj-text" x="950" y="134.5">Controller</text>
+  <rect class="obj" x="1072" y="100" width="176" height="54"/>
+  <text class="obj-text" x="1160" y="119.5">Notification Service</text>
+  <text class="obj-text" x="1160" y="134.5">(Socket.io)</text>
+  <rect class="obj" x="1282" y="100" width="176" height="54"/>
+  <text class="obj-text" x="1370" y="119.5">Mail Service</text>
+  <text class="obj-text" x="1370" y="134.5">(Nodemailer)</text>
+  <rect class="obj" x="1492" y="100" width="176" height="54"/>
+  <text class="obj-text" x="1580" y="127">Audit Service</text>
+  <rect class="obj" x="1702" y="100" width="176" height="54"/>
+  <text class="obj-text" x="1790" y="127">MongoDB</text>
+  <line class="life" x1="110" y1="196" x2="110" y2="1751"/>
+  <line class="life" x1="320" y1="154" x2="320" y2="1751"/>
+  <line class="life" x1="530" y1="154" x2="530" y2="1751"/>
+  <line class="life" x1="740" y1="154" x2="740" y2="1751"/>
+  <line class="life" x1="950" y1="154" x2="950" y2="1751"/>
+  <line class="life" x1="1160" y1="154" x2="1160" y2="1751"/>
+  <line class="life" x1="1370" y1="154" x2="1370" y2="1751"/>
+  <line class="life" x1="1580" y1="154" x2="1580" y2="1751"/>
+  <line class="life" x1="1790" y1="154" x2="1790" y2="1751"/>
+  <line class="band" x1="70" y1="229" x2="1880" y2="229"/>
+  <text class="band-text" x="70" y="223">Phase 1 — Authentication and session</text>
+  <path class="call" d="M110,259 L320,259"/>
+  <text class="msg" x="215" y="252">Enter email and password</text>
+  <path class="call" d="M320,295 L530,295"/>
+  <text class="msg" x="425" y="288">POST /api/auth/login (rate limited)</text>
+  <path class="call" d="M530,331 L1790,331"/>
+  <text class="msg" x="1160" y="324">findOne user by email</text>
+  <path class="ret" d="M1790,367 L530,367"/>
+  <text class="msg" x="1160" y="360">User record + bcrypt hash</text>
+  <path class="ret" d="M530,403 L320,403"/>
+  <text class="msg" x="425" y="396">Signed JWT and role</text>
+  <line class="band" x1="70" y1="453" x2="1880" y2="453"/>
+  <text class="band-text" x="70" y="447">Phase 2 — Patient books a slot</text>
+  <path class="call" d="M110,483 L320,483"/>
+  <text class="msg" x="215" y="476">Choose doctor, date, slot, mode</text>
+  <path class="call" d="M320,519 L530,519"/>
+  <text class="msg" x="425" y="512">POST /api/appointments (Bearer token)</text>
+  <path class="call" d="M530,555 L740,555"/>
+  <text class="msg" x="635" y="548">protect + authorize('Patient') → bookAppointment()</text>
+  <path class="call" d="M740,591 L1790,591"/>
+  <text class="msg" x="1265" y="584">Check schedule, leave day and overlapping slots</text>
+  <path class="call" d="M740,627 L1790,627"/>
+  <text class="msg" x="1265" y="620">INSERT appointment, status = Pending (unique slot index)</text>
+  <path class="call" d="M740,663 L1160,663"/>
+  <text class="msg" x="950" y="656">notifyRoles(Staff, Admin)</text>
+  <path class="call" d="M1160,699 L1790,699"/>
+  <text class="msg" x="1475" y="692">INSERT notification, emit to user room</text>
+  <path class="ret" d="M740,735 L320,735"/>
+  <text class="msg" x="530" y="728">201 Created — booking pending</text>
+  <line class="band" x1="70" y1="785" x2="1880" y2="785"/>
+  <text class="band-text" x="70" y="779">Phase 3 — Front desk approval</text>
+  <path class="call" d="M320,815 L740,815"/>
+  <text class="msg" x="530" y="808">PATCH /api/appointments/{id}/approve (Staff)</text>
+  <path class="call" d="M740,851 L1790,851"/>
+  <text class="msg" x="1265" y="844">UPDATE status = Approved</text>
+  <path class="call" d="M740,887 L1160,887"/>
+  <text class="msg" x="950" y="880">notifyUsers(patient, doctor)</text>
+  <path class="call" d="M740,923 L1580,923"/>
+  <text class="msg" x="1160" y="916">audit('appointment.approve')</text>
+  <path class="call" d="M1580,959 L1790,959"/>
+  <text class="msg" x="1685" y="952">INSERT audit_logs</text>
+  <line class="band" x1="70" y1="1009" x2="1880" y2="1009"/>
+  <text class="band-text" x="70" y="1003">Phase 4 — Consultation and lab tests</text>
+  <path class="call" d="M320,1039 L740,1039"/>
+  <text class="msg" x="530" y="1032">PATCH /{id}/diagnosis (Doctor)</text>
+  <path class="call" d="M740,1075 L1790,1075"/>
+  <text class="msg" x="1265" y="1068">UPDATE diagnosis, prescription, tests[], status = Completed</text>
+  <path class="call" d="M740,1111 L1160,1111"/>
+  <text class="msg" x="950" y="1104">Notify patient (tests suggested) and staff (ready to bill)</text>
+  <path class="call" d="M320,1147 L740,1147"/>
+  <text class="msg" x="530" y="1140">PATCH /{id}/tests/{testId} (Patient accepts)</text>
+  <path class="call" d="M740,1183 L1790,1183"/>
+  <text class="msg" x="1265" y="1176">UPDATE test status = Accepted</text>
+  <path class="call" d="M320,1219 L740,1219"/>
+  <text class="msg" x="530" y="1212">PATCH /{id}/tests/{testId}/complete (Lab staff)</text>
+  <path class="call" d="M740,1255 L1790,1255"/>
+  <text class="msg" x="1265" y="1248">UPDATE test status = Completed, result</text>
+  <line class="band" x1="70" y1="1305" x2="1880" y2="1305"/>
+  <text class="band-text" x="70" y="1299">Phase 5 — Billing and payment</text>
+  <path class="call" d="M320,1335 L950,1335"/>
+  <text class="msg" x="635" y="1328">POST /api/billing/invoices (Staff)</text>
+  <path class="call" d="M950,1371 L1790,1371"/>
+  <text class="msg" x="1370" y="1364">Find completed visit with same doctor ≤ 2 months → 40% discount</text>
+  <path class="call" d="M950,1407 L1790,1407"/>
+  <text class="msg" x="1370" y="1400">INSERT invoice (Unpaid), isInvoiceGenerated = true</text>
+  <path class="call" d="M950,1443 L1370,1443"/>
+  <text class="msg" x="1160" y="1436">sendMail(bill)</text>
+  <path class="call" d="M320,1479 L950,1479"/>
+  <text class="msg" x="635" y="1472">POST /api/billing/pay (Patient: method + details)</text>
+  <path class="call" d="M950,1515 L1790,1515"/>
+  <text class="msg" x="1370" y="1508">findOneAndUpdate Unpaid → Paid (atomic, pay once)</text>
+  <path class="call" d="M950,1551 L1790,1551"/>
+  <text class="msg" x="1370" y="1544">INSERT payment (masked ref, transaction id)</text>
+  <path class="call" d="M950,1587 L1160,1587"/>
+  <text class="msg" x="1055" y="1580">notifyRoles(Admin, Staff)</text>
+  <path class="call" d="M950,1623 L1370,1623"/>
+  <text class="msg" x="1160" y="1616">sendMail(receipt)</text>
+  <path class="call" d="M950,1659 L1580,1659"/>
+  <text class="msg" x="1265" y="1652">audit('payment.receive')</text>
+  <path class="ret" d="M950,1695 L320,1695"/>
+  <text class="msg" x="635" y="1688">Payment + paid invoice (printable receipt)</text>
+</svg>

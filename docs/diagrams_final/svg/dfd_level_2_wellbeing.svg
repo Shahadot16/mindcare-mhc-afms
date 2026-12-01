@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1470" viewBox="0 0 1640 1470">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .entity      { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .entity-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .entity-big  { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process      { fill: #ffffff; stroke: #000000; stroke-width: 1.7; }
+      .process-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-big  { font: 700 15px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-no   { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-st   { font: 400 10px Arial, Helvetica, sans-serif; fill: #333333; text-anchor: middle; dominant-baseline: middle; }
+      .pline        { stroke: #000000; stroke-width: 1.3; }
+      .store      { fill: #f7f7f7; stroke: #000000; stroke-width: 1.4; }
+      .store-id   { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .store-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: start; }
+      .flow { stroke: #000000; stroke-width: 1.3; fill: none; marker-end: url(#arw); }
+      .lbl  { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1640" height="1470"/>
+  <rect class="frame" x="12" y="12" width="1616" height="1446"/>
+  <text class="title" x="820" y="48">DFD Level 2 — Wellbeing and Risk Screening (Process 4.0)</text>
+
+  <circle class="process" cx="560" cy="190" r="84"/>
+  <text class="process-no" x="560" y="164">4.1</text>
+  <text class="process-text" x="560" y="187">Record Daily</text>
+  <text class="process-text" x="560" y="201">Mood Check-in</text>
+  <text class="process-st" x="560" y="216">one entry per day</text>
+  <circle class="process" cx="560" cy="400" r="84"/>
+  <text class="process-no" x="560" y="374">4.2</text>
+  <text class="process-text" x="560" y="397">Score Assessment</text>
+  <text class="process-text" x="560" y="411">(PHQ-9 / GAD-7)</text>
+  <text class="process-st" x="560" y="426">score + severity band</text>
+  <circle class="process" cx="560" cy="610" r="84"/>
+  <text class="process-no" x="560" y="591">4.3</text>
+  <text class="process-text" x="560" y="614">Screen for Risk</text>
+  <text class="process-st" x="560" y="629">item 9 &gt; 0 or score ≥ 15</text>
+  <circle class="process" cx="560" cy="820" r="84"/>
+  <text class="process-no" x="560" y="801">4.4</text>
+  <text class="process-text" x="560" y="824">Raise Alerts</text>
+  <text class="process-st" x="560" y="839">high priority</text>
+  <circle class="process" cx="560" cy="1030" r="84"/>
+  <text class="process-no" x="560" y="1004">4.5</text>
+  <text class="process-text" x="560" y="1027">Review Risk</text>
+  <text class="process-text" x="560" y="1041">Alert</text>
+  <text class="process-st" x="560" y="1056">reviewed</text>
+  <circle class="process" cx="560" cy="1240" r="84"/>
+  <text class="process-no" x="560" y="1214">4.6</text>
+  <text class="process-text" x="560" y="1237">View Patient</text>
+  <text class="process-text" x="560" y="1251">Record</text>
+  <text class="process-st" x="560" y="1266">own patients only</text>
+  <path class="flow" d="M560,484 L560,526"/>
+  <path class="flow" d="M560,694 L560,736"/>
+  <path class="flow" d="M560,904 L560,946"/>
+  <rect class="entity" x="70" y="260" width="220" height="70"/>
+  <text class="entity-text" x="180" y="295">Patient</text>
+  <path class="flow" d="M290,273 L479.7,214.7"/>
+  <text class="lbl" x="354.9" y="210.8">Mood, emotions, sleep,</text>
+  <text class="lbl" x="354.9" y="224.8">anxiety, journal note</text>
+  <path class="flow" d="M290,310 L480.3,373.4"/>
+  <text class="lbl" x="395.2" y="327.7">Answers (0–3 per item)</text>
+  <path class="flow" d="M476,400 L180,400 L180,330"/>
+  <text class="lbl" x="330" y="415">Score, severity, trend chart</text>
+  <rect class="entity" x="70" y="785" width="220" height="70"/>
+  <text class="entity-text" x="180" y="812">Treating Doctors</text>
+  <text class="entity-text" x="180" y="828">and Admins</text>
+  <path class="flow" d="M476,820 L290,820"/>
+  <text class="lbl" x="383" y="806">Risk alert (live toast + bell)</text>
+  <rect class="entity" x="70" y="995" width="220" height="70"/>
+  <text class="entity-text" x="180" y="1030">Doctor / Admin</text>
+  <path class="flow" d="M290,1030 L476,1030"/>
+  <text class="lbl" x="383" y="1016">Mark alert reviewed</text>
+  <rect class="entity" x="70" y="1205" width="220" height="70"/>
+  <text class="entity-text" x="180" y="1240">Doctor</text>
+  <path class="flow" d="M290,1225 L477,1225"/>
+  <text class="lbl" x="383.5" y="1211">Patient ID</text>
+  <path class="flow" d="M477,1255 L290,1255"/>
+  <text class="lbl" x="383.5" y="1284">Mood trend, scores,</text>
+  <text class="lbl" x="383.5" y="1298">visit history</text>
+  <rect class="store" x="1000" y="267" width="400" height="56"/>
+  <line class="store" x1="1046" y1="267" x2="1046" y2="323"/>
+  <text class="store-id" x="1023" y="295">D4</text>
+  <text class="store-text" x="1058" y="291">Wellbeing DB</text>
+  <text class="store-text" x="1058" y="308">mood_entries, assessments</text>
+  <rect class="store" x="1000" y="582" width="400" height="56"/>
+  <line class="store" x1="1046" y1="582" x2="1046" y2="638"/>
+  <text class="store-id" x="1023" y="610">D2</text>
+  <text class="store-text" x="1058" y="606">Appointment DB</text>
+  <text class="store-text" x="1058" y="623">patient’s non-cancelled visits</text>
+  <rect class="store" x="1000" y="792" width="400" height="56"/>
+  <line class="store" x1="1046" y1="792" x2="1046" y2="848"/>
+  <text class="store-id" x="1023" y="820">D7</text>
+  <text class="store-text" x="1058" y="816">Communication DB</text>
+  <text class="store-text" x="1058" y="833">notifications (type = risk)</text>
+  <rect class="store" x="1000" y="972" width="400" height="56"/>
+  <line class="store" x1="1046" y1="972" x2="1046" y2="1028"/>
+  <text class="store-id" x="1023" y="1000">D4</text>
+  <text class="store-text" x="1058" y="996">Wellbeing DB</text>
+  <text class="store-text" x="1058" y="1013">assessments (riskFlag)</text>
+  <rect class="store" x="1000" y="1102" width="400" height="56"/>
+  <line class="store" x1="1046" y1="1102" x2="1046" y2="1158"/>
+  <text class="store-id" x="1023" y="1130">D8</text>
+  <text class="store-text" x="1058" y="1126">Audit Logs</text>
+  <text class="store-text" x="1058" y="1143">assessment.review, patient.record.view</text>
+  <rect class="store" x="1000" y="1212" width="400" height="56"/>
+  <line class="store" x1="1046" y1="1212" x2="1046" y2="1268"/>
+  <text class="store-id" x="1023" y="1240">D4</text>
+  <text class="store-text" x="1058" y="1236">Wellbeing DB</text>
+  <text class="store-text" x="1058" y="1253">mood_entries, assessments</text>
+  <rect class="store" x="1000" y="1342" width="400" height="56"/>
+  <line class="store" x1="1046" y1="1342" x2="1046" y2="1398"/>
+  <text class="store-id" x="1023" y="1370">D2</text>
+  <text class="store-text" x="1058" y="1366">Appointment DB</text>
+  <text class="store-text" x="1058" y="1383">visits, diagnosis, prescriptions</text>
+  <path class="flow" d="M642.3,206.8 L1000,280"/>
+  <text class="lbl" x="851.1" y="233.4">Upsert today’s entry</text>
+  <path class="flow" d="M642.3,383.2 L1000,310"/>
+  <text class="lbl" x="851.1" y="362.6">Save score, severity, riskFlag</text>
+  <path class="flow" d="M1000,610 L644,610"/>
+  <text class="lbl" x="822" y="596">Treating doctors</text>
+  <path class="flow" d="M644,820 L1000,820"/>
+  <text class="lbl" x="822" y="806">Save high-priority alert</text>
+  <path class="flow" d="M643.8,1024.3 L1000,1000"/>
+  <text class="lbl" x="841.9" y="1000.1">reviewedBy, reviewedAt</text>
+  <path class="flow" d="M642.4,1046.5 L1000,1118"/>
+  <text class="lbl" x="861.2" y="1068.2">Log review</text>
+  <path class="flow" d="M642,1221.7 L1000,1142"/>
+  <text class="lbl" x="861" y="1197.9">Log record view</text>
+  <path class="flow" d="M1000,1240 L644,1240"/>
+  <text class="lbl" x="822" y="1226">Mood and score history</text>
+  <path class="flow" d="M1000,1370 L640.6,1263.8"/>
+  <text class="lbl" x="820.3" y="1332.9">Visit history</text>
+</svg>

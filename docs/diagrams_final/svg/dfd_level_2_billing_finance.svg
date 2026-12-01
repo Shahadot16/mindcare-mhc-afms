@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1010" viewBox="0 0 1900 1010">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .entity      { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .entity-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .entity-big  { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process      { fill: #ffffff; stroke: #000000; stroke-width: 1.7; }
+      .process-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-big  { font: 700 15px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-no   { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .process-st   { font: 400 10px Arial, Helvetica, sans-serif; fill: #333333; text-anchor: middle; dominant-baseline: middle; }
+      .pline        { stroke: #000000; stroke-width: 1.3; }
+      .store      { fill: #f7f7f7; stroke: #000000; stroke-width: 1.4; }
+      .store-id   { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .store-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: start; }
+      .flow { stroke: #000000; stroke-width: 1.3; fill: none; marker-end: url(#arw); }
+      .lbl  { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1900" height="1010"/>
+  <rect class="frame" x="12" y="12" width="1876" height="986"/>
+  <text class="title" x="950" y="48">DFD Level 2 — Billing, Payment and Finance (Processes 5.0 and 6.0)</text>
+
+  <circle class="process" cx="480" cy="190" r="80"/>
+  <text class="process-no" x="480" y="171">5.1</text>
+  <text class="process-text" x="480" y="194">Build Bill</text>
+  <text class="process-st" x="480" y="209">fee + tests − 40% follow-up</text>
+  <circle class="process" cx="480" cy="410" r="80"/>
+  <text class="process-no" x="480" y="384">5.2</text>
+  <text class="process-text" x="480" y="407">Generate</text>
+  <text class="process-text" x="480" y="421">Invoice</text>
+  <text class="process-st" x="480" y="436">Unpaid</text>
+  <circle class="process" cx="480" cy="630" r="80"/>
+  <text class="process-no" x="480" y="604">5.3</text>
+  <text class="process-text" x="480" y="627">Validate</text>
+  <text class="process-text" x="480" y="641">Payment Details</text>
+  <text class="process-st" x="480" y="656">card / bKash / Nagad / Rocket</text>
+  <circle class="process" cx="480" cy="850" r="80"/>
+  <text class="process-no" x="480" y="824">5.4</text>
+  <text class="process-text" x="480" y="847">Pay Once</text>
+  <text class="process-text" x="480" y="861">and Record</text>
+  <text class="process-st" x="480" y="876">Unpaid → Paid</text>
+  <path class="flow" d="M480,270 L480,330"/>
+  <path class="flow" d="M480,490 L480,550"/>
+  <path class="flow" d="M480,710 L480,770"/>
+  <circle class="process" cx="1420" cy="190" r="80"/>
+  <text class="process-no" x="1420" y="164">6.1</text>
+  <text class="process-text" x="1420" y="187">Record</text>
+  <text class="process-text" x="1420" y="201">Expenses</text>
+  <text class="process-st" x="1420" y="216">by category</text>
+  <circle class="process" cx="1420" cy="410" r="80"/>
+  <text class="process-no" x="1420" y="384">6.2</text>
+  <text class="process-text" x="1420" y="407">Generate</text>
+  <text class="process-text" x="1420" y="421">Payroll Run</text>
+  <text class="process-st" x="1420" y="436">salary + commission</text>
+  <circle class="process" cx="1420" cy="630" r="80"/>
+  <text class="process-no" x="1420" y="611">6.3</text>
+  <text class="process-text" x="1420" y="634">Pay Payroll</text>
+  <text class="process-st" x="1420" y="649">Draft → Paid (locked)</text>
+  <circle class="process" cx="1420" cy="850" r="80"/>
+  <text class="process-no" x="1420" y="824">6.4</text>
+  <text class="process-text" x="1420" y="847">Build Finance</text>
+  <text class="process-text" x="1420" y="861">Reports</text>
+  <text class="process-st" x="1420" y="876">revenue, P&amp;L, operations</text>
+  <path class="flow" d="M1420,490 L1420,550"/>
+  <rect class="entity" x="50" y="155" width="210" height="70"/>
+  <text class="entity-text" x="155" y="190">Billing Staff</text>
+  <path class="flow" d="M260,190 L400,190"/>
+  <text class="lbl" x="330" y="161">Select completed,</text>
+  <text class="lbl" x="330" y="175">unbilled visit</text>
+  <rect class="entity" x="50" y="485" width="210" height="70"/>
+  <text class="entity-text" x="155" y="520">Patient</text>
+  <path class="flow" d="M406.2,440.9 L260,502"/>
+  <text class="lbl" x="323.1" y="436.4">Invoice notice</text>
+  <text class="lbl" x="323.1" y="450.4">(bell + email)</text>
+  <path class="flow" d="M260,538 L406.2,599.1"/>
+  <text class="lbl" x="323.1" y="591.6">Method, card or</text>
+  <text class="lbl" x="323.1" y="605.6">wallet details</text>
+  <rect class="entity" x="50" y="815" width="210" height="70"/>
+  <text class="entity-text" x="155" y="850">Email Service</text>
+  <path class="flow" d="M400,850 L260,850"/>
+  <text class="lbl" x="330" y="836">Bill and receipt emails</text>
+  <rect class="entity" x="1640" y="265" width="210" height="70"/>
+  <text class="entity-text" x="1745" y="300">Admin</text>
+  <path class="flow" d="M1640,282 L1493.8,220.9"/>
+  <text class="lbl" x="1576.9" y="218.4">Title, category,</text>
+  <text class="lbl" x="1576.9" y="232.4">amount, date</text>
+  <path class="flow" d="M1640,318 L1493.8,379.1"/>
+  <text class="lbl" x="1576.9" y="366.6">Month (YYYY-MM)</text>
+  <rect class="entity" x="1640" y="595" width="210" height="70"/>
+  <text class="entity-text" x="1745" y="630">Doctors and Staff</text>
+  <path class="flow" d="M1500,630 L1640,630"/>
+  <text class="lbl" x="1570" y="616">Salary paid notice</text>
+  <rect class="entity" x="1640" y="815" width="210" height="70"/>
+  <text class="entity-text" x="1745" y="850">Admin</text>
+  <path class="flow" d="M1640,832 L1478.9,684.1"/>
+  <text class="lbl" x="1579.5" y="748.1">Mark run as paid</text>
+  <path class="flow" d="M1499.7,856.5 L1640,868"/>
+  <text class="lbl" x="1569.9" y="878.3">Reports, CSV export</text>
+  <rect class="store" x="770" y="123" width="380" height="54"/>
+  <line class="store" x1="816" y1="123" x2="816" y2="177"/>
+  <text class="store-id" x="793" y="150">D2</text>
+  <text class="store-text" x="828" y="146">Appointment DB</text>
+  <text class="store-text" x="828" y="163">completed visits, accepted tests</text>
+  <rect class="store" x="770" y="253" width="380" height="54"/>
+  <line class="store" x1="816" y1="253" x2="816" y2="307"/>
+  <text class="store-id" x="793" y="280">D6</text>
+  <text class="store-text" x="828" y="276">Finance DB</text>
+  <text class="store-text" x="828" y="293">expenses, payroll_runs</text>
+  <rect class="store" x="770" y="383" width="380" height="54"/>
+  <line class="store" x1="816" y1="383" x2="816" y2="437"/>
+  <text class="store-id" x="793" y="410">D1</text>
+  <text class="store-text" x="828" y="406">User Database</text>
+  <text class="store-text" x="828" y="423">salary, commission rate</text>
+  <rect class="store" x="770" y="518" width="380" height="54"/>
+  <line class="store" x1="816" y1="518" x2="816" y2="572"/>
+  <text class="store-id" x="793" y="545">D5</text>
+  <text class="store-text" x="828" y="541">Billing DB</text>
+  <text class="store-text" x="828" y="558">invoices, payments</text>
+  <rect class="store" x="770" y="673" width="380" height="54"/>
+  <line class="store" x1="816" y1="673" x2="816" y2="727"/>
+  <text class="store-id" x="793" y="700">D6</text>
+  <text class="store-text" x="828" y="696">Finance DB</text>
+  <text class="store-text" x="828" y="713">payroll_runs</text>
+  <rect class="store" x="770" y="823" width="380" height="54"/>
+  <line class="store" x1="816" y1="823" x2="816" y2="877"/>
+  <text class="store-id" x="793" y="850">D8</text>
+  <text class="store-text" x="828" y="846">Audit Logs</text>
+  <text class="store-text" x="828" y="863">payment.receive</text>
+  <path class="flow" d="M770,150 L559.2,179.1"/>
+  <text class="lbl" x="684.6" y="152.5">Visit, tests, previous visit</text>
+  <path class="flow" d="M553.9,440.6 L770,530"/>
+  <text class="lbl" x="662" y="471.3">Save invoice</text>
+  <path class="flow" d="M536.6,793.4 L770,560"/>
+  <text class="lbl" x="683.3" y="675.7">Mark paid, save payment</text>
+  <text class="lbl" x="683.3" y="689.7">(masked ref, txn id)</text>
+  <path class="flow" d="M560,850 L770,850"/>
+  <text class="lbl" x="665" y="836">Log payment</text>
+  <path class="flow" d="M1343.1,212.2 L1150,268"/>
+  <text class="lbl" x="1246.6" y="228.1">Save expense</text>
+  <path class="flow" d="M1346.7,378 L1150,292"/>
+  <text class="lbl" x="1258.3" y="353">Save draft run</text>
+  <path class="flow" d="M1150,410 L1340,410"/>
+  <text class="lbl" x="1255" y="404">Salary, commission</text>
+  <path class="flow" d="M1150,545 L1348.4,445.8"/>
+  <text class="lbl" x="1274.2" y="497.4">Paid consultation revenue</text>
+  <path class="flow" d="M1341.9,647.4 L1150,690"/>
+  <text class="lbl" x="1300" y="642">Mark paid, lock run</text>
+  <path class="flow" d="M1150,712 L1348.8,813.6"/>
+  <text class="lbl" x="1225" y="782">Expenses, payroll</text>
+  <path class="flow" d="M1150,560 L1365.5,791.4"/>
+  <text class="lbl" x="1215" y="602">Paid revenue</text>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1170" viewBox="0 0 1300 1170">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .part-line { stroke: #999999; stroke-width: 1.1; stroke-dasharray: 6 5; }
+      .part-text { font: 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .action      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .action-grey { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .action-text { font: 400 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .decision      { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .decision-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .terminal      { fill: #f0f0f0; stroke: #000000; stroke-width: 1.6; }
+      .terminal-text { font: 700 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .bar        { fill: #000000; }
+      .node-start { fill: #000000; }
+      .node-end-o { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .node-end-i { fill: #000000; }
+      .flow { stroke: #000000; stroke-width: 1.5; fill: none; marker-end: url(#arw); }
+      .alt  { stroke: #000000; stroke-width: 1.3; fill: none; stroke-dasharray: 7 4; marker-end: url(#arw-open); }
+      .lbl { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+      .st  { font: italic 400 10px Arial, Helvetica, sans-serif; fill: #333333; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1300" height="1170"/>
+  <rect class="frame" x="12" y="12" width="1276" height="1146"/>
+  <text class="title" x="650" y="48">Activity Diagram — Wellbeing Check-in and Risk Alert</text>
+
+  <text class="part-text" x="230" y="100">Patient</text>
+  <text class="part-text" x="650" y="100">System</text>
+  <text class="part-text" x="1070" y="100">Treating Doctor / Admin</text>
+  <line class="part-line" x1="440" y1="115" x2="440" y2="1140"/>
+  <line class="part-line" x1="860" y1="115" x2="860" y2="1140"/>
+  <circle class="node-start" cx="230" cy="145" r="11"/>
+  <rect class="action" x="130" y="186" width="200" height="48" rx="6"/>
+  <text class="action-text" x="230" y="210">Open Wellbeing Page</text>
+  <path class="flow" d="M230,156 L230,186"/>
+  <polygon class="decision" points="230,267 305,305 230,343 155,305"/>
+  <text class="decision-text" x="230" y="305">Check-in type?</text>
+  <path class="flow" d="M230,234 L230,267"/>
+  <rect class="action" x="30" y="394" width="180" height="52" rx="6"/>
+  <text class="action-text" x="120" y="412.5">Choose PHQ-9</text>
+  <text class="action-text" x="120" y="427.5">or GAD-7</text>
+  <path class="flow" d="M155,305 L120,305 L120,394"/>
+  <text class="lbl" x="105" y="295">Assessment</text>
+  <rect class="action" x="250" y="394" width="180" height="52" rx="6"/>
+  <text class="action-text" x="340" y="412.5">Log Mood (1–5),</text>
+  <text class="action-text" x="340" y="427.5">Emotions, Sleep, Anxiety</text>
+  <path class="flow" d="M305,305 L340,305 L340,394"/>
+  <text class="lbl" x="360" y="295">Daily mood</text>
+  <rect class="action" x="30" y="489" width="180" height="52" rx="6"/>
+  <text class="action-text" x="120" y="507.5">Answer Each Item</text>
+  <text class="action-text" x="120" y="522.5">(0–3 scale)</text>
+  <path class="flow" d="M120,446 L120,489"/>
+  <rect class="action" x="550" y="394" width="200" height="52" rx="6"/>
+  <text class="action-text" x="650" y="412.5">Upsert Today’s Entry</text>
+  <text class="action-text" x="650" y="427.5">(one per day)</text>
+  <path class="flow" d="M430,420 L550,420"/>
+  <rect class="action" x="550" y="486" width="200" height="48" rx="6"/>
+  <text class="action-text" x="650" y="502.5">Refresh 35-day</text>
+  <text class="action-text" x="650" y="517.5">Mood Trend</text>
+  <path class="flow" d="M650,446 L650,486"/>
+  <circle class="node-end-o" cx="810" cy="510" r="13"/>
+  <circle class="node-end-i" cx="810" cy="510" r="8"/>
+  <path class="flow" d="M750,510 L797,510"/>
+  <rect class="action" x="545" y="584" width="210" height="52" rx="6"/>
+  <text class="action-text" x="650" y="602.5">Compute Score and</text>
+  <text class="action-text" x="650" y="617.5">Severity Band</text>
+  <path class="flow" d="M120,541 L120,610 L545,610"/>
+  <rect class="action" x="545" y="676" width="210" height="48" rx="6"/>
+  <text class="action-text" x="650" y="700">Save Assessment</text>
+  <path class="flow" d="M650,636 L650,676"/>
+  <polygon class="decision" points="650,755 735,795 650,835 565,795"/>
+  <text class="decision-text" x="650" y="788.5">PHQ-9 item 9</text>
+  <text class="decision-text" x="650" y="801.5">answered &gt; 0?</text>
+  <path class="flow" d="M650,724 L650,755"/>
+  <polygon class="decision" points="650,875 735,915 650,955 565,915"/>
+  <text class="decision-text" x="650" y="915">Score ≥ 15?</text>
+  <path class="flow" d="M650,835 L650,875"/>
+  <text class="lbl" x="666" y="856">No</text>
+  <rect class="action" x="965" y="769" width="210" height="52" rx="6"/>
+  <text class="action-text" x="1070" y="787.5">Receive High-Priority</text>
+  <text class="action-text" x="1070" y="802.5">Risk Alert (toast + bell)</text>
+  <path class="flow" d="M735,795 L965,795"/>
+  <text class="lbl" x="860" y="785">Yes — riskFlag = true</text>
+  <text class="st" x="860" y="813">treating doctors + admins</text>
+  <rect class="action" x="965" y="889" width="210" height="52" rx="6"/>
+  <text class="action-text" x="1070" y="907.5">Open Patient Record</text>
+  <text class="action-text" x="1070" y="922.5">(mood, scores, visits)</text>
+  <path class="flow" d="M1070,821 L1070,889"/>
+  <path class="flow" d="M735,915 L965,915"/>
+  <text class="lbl" x="860" y="905">Yes — notify doctors</text>
+  <rect class="action" x="965" y="989" width="210" height="52" rx="6"/>
+  <text class="action-text" x="1070" y="1007.5">Mark Alert Reviewed</text>
+  <text class="action-text" x="1070" y="1022.5">(reviewedBy, reviewedAt)</text>
+  <path class="flow" d="M1070,941 L1070,989"/>
+  <text class="st" x="1148" y="1060">audit: assessment.review</text>
+  <rect class="terminal" x="975" y="1080" width="190" height="40" rx="20"/>
+  <text class="terminal-text" x="1070" y="1100">FOLLOW-UP PLANNED</text>
+  <path class="flow" d="M1070,1041 L1070,1080"/>
+  <rect class="action" x="130" y="989" width="200" height="52" rx="6"/>
+  <text class="action-text" x="230" y="1007.5">View Score, Severity</text>
+  <text class="action-text" x="230" y="1022.5">and Trend Chart</text>
+  <path class="flow" d="M650,955 L650,1015 L330,1015"/>
+  <text class="lbl" x="666" y="980">No</text>
+  <circle class="node-end-o" cx="230" cy="1100" r="13"/>
+  <circle class="node-end-i" cx="230" cy="1100" r="8"/>
+  <path class="flow" d="M230,1041 L230,1087"/>
+</svg>

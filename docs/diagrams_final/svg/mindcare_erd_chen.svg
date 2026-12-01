@@ -1,0 +1,382 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3330" height="2280" viewBox="0 0 3330 2280">
+  <defs>
+    <style>
+      .page   { fill: #ffffff; }
+      .frame  { fill: none; stroke: #000000; stroke-width: 1; }
+      .title  { font: 700 22px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; }
+      .ent      { fill: #ffffff; stroke: #000000; stroke-width: 2; }
+      .ent-text { font: 700 14px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .rel      { fill: #e4e4e4; stroke: #000000; stroke-width: 1.8; }
+      .rel-text { font: 700 12px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .att      { fill: #ffffff; stroke: #000000; stroke-width: 1.3; }
+      .att-text { font: 400 11px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .pk-line  { stroke: #000000; stroke-width: 1; }
+      .link { stroke: #000000; stroke-width: 1.4; fill: none; }
+      .card { font: italic 700 13px Arial, Helvetica, sans-serif; fill: #000000; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .title { font-size: 26px; }
+    </style>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000000"/>
+    </marker>
+    <marker id="arw-open" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="arw-sm" markerWidth="8" markerHeight="8" refX="6.5" refY="2.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,5 L7,2.5 z" fill="#666666"/>
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,6 L8,1 L15,6 L8,11 z" fill="#000000" stroke="#000000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="3330" height="2280"/>
+  <rect class="frame" x="12" y="12" width="3306" height="2256"/>
+  <text class="title" x="1665" y="48">MindCare Entity Relationship Diagram</text>
+
+  <line class="link" x1="1650" y1="330" x2="1030" y2="330"/>
+  <line class="link" x1="420" y1="330" x2="1030" y2="330"/>
+  <line class="link" x1="1650" y1="330" x2="2270" y2="330"/>
+  <line class="link" x1="2880" y1="330" x2="2270" y2="330"/>
+  <line class="link" x1="1650" y1="330" x2="720" y2="660"/>
+  <line class="link" x1="210" y1="960" x2="720" y2="660"/>
+  <line class="link" x1="1650" y1="330" x2="980" y2="700"/>
+  <line class="link" x1="625" y1="960" x2="980" y2="700"/>
+  <line class="link" x1="1650" y1="330" x2="1240" y2="700"/>
+  <line class="link" x1="1040" y1="960" x2="1240" y2="700"/>
+  <line class="link" x1="1650" y1="330" x2="1510" y2="690"/>
+  <line class="link" x1="1650" y1="1000" x2="1510" y2="690"/>
+  <line class="link" x1="1650" y1="330" x2="1790" y2="690"/>
+  <line class="link" x1="1650" y1="1000" x2="1790" y2="690"/>
+  <line class="link" x1="1650" y1="330" x2="2080" y2="700"/>
+  <line class="link" x1="2290" y1="960" x2="2080" y2="700"/>
+  <line class="link" x1="1650" y1="330" x2="2380" y2="690"/>
+  <line class="link" x1="2705" y1="960" x2="2380" y2="690"/>
+  <line class="link" x1="1650" y1="330" x2="2680" y2="660"/>
+  <line class="link" x1="3120" y1="960" x2="2680" y2="660"/>
+  <line class="link" x1="1650" y1="1000" x2="1650" y2="1300"/>
+  <line class="link" x1="1650" y1="1580" x2="1650" y2="1300"/>
+  <line class="link" x1="1080" y1="1580" x2="1365" y2="1580"/>
+  <line class="link" x1="1650" y1="1580" x2="1365" y2="1580"/>
+  <line class="link" x1="1650" y1="1000" x2="2000" y2="1300"/>
+  <line class="link" x1="2280" y1="1580" x2="2000" y2="1300"/>
+  <line class="link" x1="2280" y1="1580" x2="2280" y2="1805"/>
+  <line class="link" x1="2280" y1="2030" x2="2280" y2="1805"/>
+  <line class="link" x1="1650" y1="330" x2="1320" y2="290"/>
+  <line class="link" x1="1650" y1="330" x2="1400" y2="200"/>
+  <line class="link" x1="1650" y1="330" x2="1530" y2="140"/>
+  <line class="link" x1="1650" y1="330" x2="1650" y2="115"/>
+  <line class="link" x1="1650" y1="330" x2="1770" y2="140"/>
+  <line class="link" x1="1650" y1="330" x2="1900" y2="200"/>
+  <line class="link" x1="1650" y1="330" x2="1995" y2="290"/>
+  <line class="link" x1="1650" y1="330" x2="1250" y2="392"/>
+  <line class="link" x1="420" y1="330" x2="200" y2="240"/>
+  <line class="link" x1="420" y1="330" x2="350" y2="180"/>
+  <line class="link" x1="420" y1="330" x2="510" y2="180"/>
+  <line class="link" x1="420" y1="330" x2="200" y2="420"/>
+  <line class="link" x1="420" y1="330" x2="360" y2="470"/>
+  <line class="link" x1="2880" y1="330" x2="3100" y2="240"/>
+  <line class="link" x1="2880" y1="330" x2="2950" y2="180"/>
+  <line class="link" x1="2880" y1="330" x2="2790" y2="180"/>
+  <line class="link" x1="2880" y1="330" x2="3100" y2="420"/>
+  <line class="link" x1="2880" y1="330" x2="2940" y2="470"/>
+  <line class="link" x1="210" y1="960" x2="92" y2="1042"/>
+  <line class="link" x1="210" y1="960" x2="142" y2="1102"/>
+  <line class="link" x1="210" y1="960" x2="210" y2="1130"/>
+  <line class="link" x1="210" y1="960" x2="278" y2="1102"/>
+  <line class="link" x1="210" y1="960" x2="328" y2="1042"/>
+  <line class="link" x1="625" y1="960" x2="507" y2="1042"/>
+  <line class="link" x1="625" y1="960" x2="557" y2="1102"/>
+  <line class="link" x1="625" y1="960" x2="625" y2="1130"/>
+  <line class="link" x1="625" y1="960" x2="693" y2="1102"/>
+  <line class="link" x1="625" y1="960" x2="743" y2="1042"/>
+  <line class="link" x1="1040" y1="960" x2="922" y2="1042"/>
+  <line class="link" x1="1040" y1="960" x2="972" y2="1102"/>
+  <line class="link" x1="1040" y1="960" x2="1040" y2="1130"/>
+  <line class="link" x1="2290" y1="960" x2="2172" y2="1042"/>
+  <line class="link" x1="2290" y1="960" x2="2222" y2="1102"/>
+  <line class="link" x1="2290" y1="960" x2="2290" y2="1130"/>
+  <line class="link" x1="2705" y1="960" x2="2587" y2="1042"/>
+  <line class="link" x1="2705" y1="960" x2="2637" y2="1102"/>
+  <line class="link" x1="2705" y1="960" x2="2705" y2="1130"/>
+  <line class="link" x1="2705" y1="960" x2="2773" y2="1102"/>
+  <line class="link" x1="2705" y1="960" x2="2823" y2="1042"/>
+  <line class="link" x1="3120" y1="960" x2="3002" y2="1042"/>
+  <line class="link" x1="3120" y1="960" x2="3052" y2="1102"/>
+  <line class="link" x1="3120" y1="960" x2="3120" y2="1130"/>
+  <line class="link" x1="3120" y1="960" x2="3188" y2="1102"/>
+  <line class="link" x1="3120" y1="960" x2="3238" y2="1042"/>
+  <line class="link" x1="1650" y1="1000" x2="1410" y2="950"/>
+  <line class="link" x1="1650" y1="1000" x2="1400" y2="1030"/>
+  <line class="link" x1="1650" y1="1000" x2="1435" y2="1105"/>
+  <line class="link" x1="1650" y1="1000" x2="1890" y2="950"/>
+  <line class="link" x1="1650" y1="1000" x2="1900" y2="1030"/>
+  <line class="link" x1="1650" y1="1000" x2="1865" y2="1105"/>
+  <line class="link" x1="1650" y1="1000" x2="1540" y2="1150"/>
+  <line class="link" x1="1650" y1="1000" x2="1770" y2="1160"/>
+  <line class="link" x1="1080" y1="1580" x2="962" y2="1662"/>
+  <line class="link" x1="1080" y1="1580" x2="1012" y2="1722"/>
+  <line class="link" x1="1080" y1="1580" x2="1148" y2="1722"/>
+  <line class="link" x1="1080" y1="1580" x2="1198" y2="1662"/>
+  <line class="link" x1="1650" y1="1580" x2="1532" y2="1662"/>
+  <line class="link" x1="1650" y1="1580" x2="1582" y2="1722"/>
+  <line class="link" x1="1650" y1="1580" x2="1718" y2="1722"/>
+  <line class="link" x1="1650" y1="1580" x2="1768" y2="1662"/>
+  <line class="link" x1="2280" y1="1580" x2="2510" y2="1510"/>
+  <line class="link" x1="2280" y1="1580" x2="2540" y2="1590"/>
+  <line class="link" x1="2280" y1="1580" x2="2510" y2="1670"/>
+  <line class="link" x1="2280" y1="1580" x2="2050" y2="1650"/>
+  <line class="link" x1="2280" y1="1580" x2="2050" y2="1730"/>
+  <line class="link" x1="2280" y1="1580" x2="2430" y2="1740"/>
+  <line class="link" x1="2280" y1="2030" x2="2050" y2="2010"/>
+  <line class="link" x1="2280" y1="2030" x2="2080" y2="2110"/>
+  <line class="link" x1="2280" y1="2030" x2="2280" y2="2150"/>
+  <line class="link" x1="2280" y1="2030" x2="2500" y2="2110"/>
+  <line class="link" x1="2280" y1="2030" x2="2510" y2="2010"/>
+  <rect class="ent" x="1565" y="303" width="170" height="54"/>
+  <text class="ent-text" x="1650" y="330">users</text>
+  <rect class="ent" x="335" y="303" width="170" height="54"/>
+  <text class="ent-text" x="420" y="330">expenses</text>
+  <rect class="ent" x="2795" y="303" width="170" height="54"/>
+  <text class="ent-text" x="2880" y="330">payroll_runs</text>
+  <rect class="ent" x="125" y="933" width="170" height="54"/>
+  <text class="ent-text" x="210" y="960">mood_entries</text>
+  <rect class="ent" x="540" y="933" width="170" height="54"/>
+  <text class="ent-text" x="625" y="960">assessments</text>
+  <rect class="ent" x="955" y="933" width="170" height="54"/>
+  <text class="ent-text" x="1040" y="960">doctor_leaves</text>
+  <rect class="ent" x="1565" y="973" width="170" height="54"/>
+  <text class="ent-text" x="1650" y="1000">appointments</text>
+  <rect class="ent" x="2205" y="933" width="170" height="54"/>
+  <text class="ent-text" x="2290" y="960">messages</text>
+  <rect class="ent" x="2620" y="933" width="170" height="54"/>
+  <text class="ent-text" x="2705" y="960">notifications</text>
+  <rect class="ent" x="3035" y="933" width="170" height="54"/>
+  <text class="ent-text" x="3120" y="960">audit_logs</text>
+  <rect class="ent" x="995" y="1553" width="170" height="54"/>
+  <text class="ent-text" x="1080" y="1580">medical_tests</text>
+  <rect class="ent" x="1565" y="1553" width="170" height="54"/>
+  <text class="ent-text" x="1650" y="1572">appointment_</text>
+  <text class="ent-text" x="1650" y="1588">tests</text>
+  <rect class="ent" x="2195" y="1553" width="170" height="54"/>
+  <text class="ent-text" x="2280" y="1580">invoices</text>
+  <rect class="ent" x="2195" y="2003" width="170" height="54"/>
+  <text class="ent-text" x="2280" y="2030">payments</text>
+  <polygon class="rel" points="1030,297 1100,330 1030,363 960,330"/>
+  <text class="rel-text" x="1030" y="330">Records</text>
+  <polygon class="rel" points="2270,297 2340,330 2270,363 2200,330"/>
+  <text class="rel-text" x="2270" y="330">Paid In</text>
+  <polygon class="rel" points="720,627 790,660 720,693 650,660"/>
+  <text class="rel-text" x="720" y="660">Logs</text>
+  <polygon class="rel" points="980,667 1050,700 980,733 910,700"/>
+  <text class="rel-text" x="980" y="700">Submits</text>
+  <polygon class="rel" points="1240,667 1310,700 1240,733 1170,700"/>
+  <text class="rel-text" x="1240" y="700">Takes</text>
+  <polygon class="rel" points="1510,657 1580,690 1510,723 1440,690"/>
+  <text class="rel-text" x="1510" y="690">Books</text>
+  <polygon class="rel" points="1790,657 1860,690 1790,723 1720,690"/>
+  <text class="rel-text" x="1790" y="690">Attends</text>
+  <polygon class="rel" points="2080,667 2150,700 2080,733 2010,700"/>
+  <text class="rel-text" x="2080" y="700">Sends</text>
+  <polygon class="rel" points="2380,657 2450,690 2380,723 2310,690"/>
+  <text class="rel-text" x="2380" y="690">Receives</text>
+  <polygon class="rel" points="2680,627 2750,660 2680,693 2610,660"/>
+  <text class="rel-text" x="2680" y="660">Performs</text>
+  <polygon class="rel" points="1650,1267 1720,1300 1650,1333 1580,1300"/>
+  <text class="rel-text" x="1650" y="1300">Includes</text>
+  <polygon class="rel" points="1365,1547 1435,1580 1365,1613 1295,1580"/>
+  <text class="rel-text" x="1365" y="1573">Ordered</text>
+  <text class="rel-text" x="1365" y="1587">As</text>
+  <polygon class="rel" points="2000,1267 2070,1300 2000,1333 1930,1300"/>
+  <text class="rel-text" x="2000" y="1293">Billed</text>
+  <text class="rel-text" x="2000" y="1307">In</text>
+  <polygon class="rel" points="2280,1772 2350,1805 2280,1838 2210,1805"/>
+  <text class="rel-text" x="2280" y="1798">Settled</text>
+  <text class="rel-text" x="2280" y="1812">By</text>
+  <ellipse class="att" cx="1320" cy="290" rx="62" ry="21"/>
+  <text class="att-text" x="1320" y="290">user_id</text>
+  <line class="pk-line" x1="1300.4" y1="298" x2="1339.6" y2="298"/>
+  <ellipse class="att" cx="1400" cy="200" rx="62" ry="21"/>
+  <text class="att-text" x="1400" y="200">full_name</text>
+  <ellipse class="att" cx="1530" cy="140" rx="62" ry="21"/>
+  <text class="att-text" x="1530" y="140">email</text>
+  <ellipse class="att" cx="1650" cy="115" rx="62" ry="21"/>
+  <text class="att-text" x="1650" y="115">password</text>
+  <ellipse class="att" cx="1770" cy="140" rx="62" ry="21"/>
+  <text class="att-text" x="1770" y="140">role</text>
+  <ellipse class="att" cx="1900" cy="200" rx="62" ry="21"/>
+  <text class="att-text" x="1900" y="200">specialization</text>
+  <ellipse class="att" cx="1995" cy="290" rx="62" ry="21"/>
+  <text class="att-text" x="1995" y="290">consultation_fee</text>
+  <ellipse class="att" cx="1250" cy="392" rx="62" ry="21"/>
+  <text class="att-text" x="1250" y="392">salary</text>
+  <ellipse class="att" cx="200" cy="240" rx="62" ry="21"/>
+  <text class="att-text" x="200" y="240">expense_id</text>
+  <line class="pk-line" x1="172" y1="248" x2="228" y2="248"/>
+  <ellipse class="att" cx="350" cy="180" rx="62" ry="21"/>
+  <text class="att-text" x="350" y="180">title</text>
+  <ellipse class="att" cx="510" cy="180" rx="62" ry="21"/>
+  <text class="att-text" x="510" y="180">category</text>
+  <ellipse class="att" cx="200" cy="420" rx="62" ry="21"/>
+  <text class="att-text" x="200" y="420">amount</text>
+  <ellipse class="att" cx="360" cy="470" rx="62" ry="21"/>
+  <text class="att-text" x="360" y="470">date</text>
+  <ellipse class="att" cx="3100" cy="240" rx="62" ry="21"/>
+  <text class="att-text" x="3100" y="240">payroll_id</text>
+  <line class="pk-line" x1="3072" y1="248" x2="3128" y2="248"/>
+  <ellipse class="att" cx="2950" cy="180" rx="62" ry="21"/>
+  <text class="att-text" x="2950" y="180">month</text>
+  <ellipse class="att" cx="2790" cy="180" rx="62" ry="21"/>
+  <text class="att-text" x="2790" y="180">total</text>
+  <ellipse class="att" cx="3100" cy="420" rx="62" ry="21"/>
+  <text class="att-text" x="3100" y="420">status</text>
+  <ellipse class="att" cx="2940" cy="470" rx="62" ry="21"/>
+  <text class="att-text" x="2940" y="470">paid_at</text>
+  <ellipse class="att" cx="92" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="92" y="1042">mood_id</text>
+  <line class="pk-line" x1="72.4" y1="1050" x2="111.6" y2="1050"/>
+  <ellipse class="att" cx="142" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="142" y="1102">date</text>
+  <ellipse class="att" cx="210" cy="1130" rx="62" ry="21"/>
+  <text class="att-text" x="210" y="1130">mood</text>
+  <ellipse class="att" cx="278" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="278" y="1102">sleep_hours</text>
+  <ellipse class="att" cx="328" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="328" y="1042">anxiety</text>
+  <ellipse class="att" cx="507" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="507" y="1042">assessment_id</text>
+  <line class="pk-line" x1="470.6" y1="1050" x2="543.4" y2="1050"/>
+  <ellipse class="att" cx="557" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="557" y="1102">type</text>
+  <ellipse class="att" cx="625" cy="1130" rx="62" ry="21"/>
+  <text class="att-text" x="625" y="1130">score</text>
+  <ellipse class="att" cx="693" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="693" y="1102">severity</text>
+  <ellipse class="att" cx="743" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="743" y="1042">risk_flag</text>
+  <ellipse class="att" cx="922" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="922" y="1042">leave_id</text>
+  <line class="pk-line" x1="899.6" y1="1050" x2="944.4" y2="1050"/>
+  <ellipse class="att" cx="972" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="972" y="1102">date</text>
+  <ellipse class="att" cx="1040" cy="1130" rx="62" ry="21"/>
+  <text class="att-text" x="1040" y="1130">reason</text>
+  <ellipse class="att" cx="2172" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="2172" y="1042">message_id</text>
+  <line class="pk-line" x1="2144" y1="1050" x2="2200" y2="1050"/>
+  <ellipse class="att" cx="2222" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="2222" y="1102">text</text>
+  <ellipse class="att" cx="2290" cy="1130" rx="62" ry="21"/>
+  <text class="att-text" x="2290" y="1130">read</text>
+  <ellipse class="att" cx="2587" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="2587" y="1042">notification_id</text>
+  <line class="pk-line" x1="2545" y1="1050" x2="2629" y2="1050"/>
+  <ellipse class="att" cx="2637" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="2637" y="1102">type</text>
+  <ellipse class="att" cx="2705" cy="1130" rx="62" ry="21"/>
+  <text class="att-text" x="2705" y="1130">title</text>
+  <ellipse class="att" cx="2773" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="2773" y="1102">priority</text>
+  <ellipse class="att" cx="2823" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="2823" y="1042">read</text>
+  <ellipse class="att" cx="3002" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="3002" y="1042">audit_id</text>
+  <line class="pk-line" x1="2979.6" y1="1050" x2="3024.4" y2="1050"/>
+  <ellipse class="att" cx="3052" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="3052" y="1102">action</text>
+  <ellipse class="att" cx="3120" cy="1130" rx="62" ry="21"/>
+  <text class="att-text" x="3120" y="1130">entity</text>
+  <ellipse class="att" cx="3188" cy="1102" rx="62" ry="21"/>
+  <text class="att-text" x="3188" y="1102">ip</text>
+  <ellipse class="att" cx="3238" cy="1042" rx="62" ry="21"/>
+  <text class="att-text" x="3238" y="1042">created_at</text>
+  <ellipse class="att" cx="1410" cy="950" rx="62" ry="21"/>
+  <text class="att-text" x="1410" y="950">appointment_id</text>
+  <line class="pk-line" x1="1370.8" y1="958" x2="1449.2" y2="958"/>
+  <ellipse class="att" cx="1400" cy="1030" rx="62" ry="21"/>
+  <text class="att-text" x="1400" y="1030">date</text>
+  <ellipse class="att" cx="1435" cy="1105" rx="62" ry="21"/>
+  <text class="att-text" x="1435" y="1105">start_time</text>
+  <ellipse class="att" cx="1890" cy="950" rx="62" ry="21"/>
+  <text class="att-text" x="1890" y="950">status</text>
+  <ellipse class="att" cx="1900" cy="1030" rx="62" ry="21"/>
+  <text class="att-text" x="1900" y="1030">mode</text>
+  <ellipse class="att" cx="1865" cy="1105" rx="62" ry="21"/>
+  <text class="att-text" x="1865" y="1105">diagnosis</text>
+  <ellipse class="att" cx="1540" cy="1150" rx="62" ry="21"/>
+  <text class="att-text" x="1540" y="1150">prescription</text>
+  <ellipse class="att" cx="1770" cy="1160" rx="62" ry="21"/>
+  <text class="att-text" x="1770" y="1160">consultation_fee</text>
+  <ellipse class="att" cx="962" cy="1662" rx="62" ry="21"/>
+  <text class="att-text" x="962" y="1662">test_id</text>
+  <line class="pk-line" x1="942.4" y1="1670" x2="981.6" y2="1670"/>
+  <ellipse class="att" cx="1012" cy="1722" rx="62" ry="21"/>
+  <text class="att-text" x="1012" y="1722">test_name</text>
+  <ellipse class="att" cx="1148" cy="1722" rx="62" ry="21"/>
+  <text class="att-text" x="1148" y="1722">price</text>
+  <ellipse class="att" cx="1198" cy="1662" rx="62" ry="21"/>
+  <text class="att-text" x="1198" y="1662">is_active</text>
+  <ellipse class="att" cx="1532" cy="1662" rx="62" ry="21"/>
+  <text class="att-text" x="1532" y="1662">item_id</text>
+  <line class="pk-line" x1="1512.4" y1="1670" x2="1551.6" y2="1670"/>
+  <ellipse class="att" cx="1582" cy="1722" rx="62" ry="21"/>
+  <text class="att-text" x="1582" y="1722">status</text>
+  <ellipse class="att" cx="1718" cy="1722" rx="62" ry="21"/>
+  <text class="att-text" x="1718" y="1722">result</text>
+  <ellipse class="att" cx="1768" cy="1662" rx="62" ry="21"/>
+  <text class="att-text" x="1768" y="1662">completed_at</text>
+  <ellipse class="att" cx="2510" cy="1510" rx="62" ry="21"/>
+  <text class="att-text" x="2510" y="1510">invoice_id</text>
+  <line class="pk-line" x1="2482" y1="1518" x2="2538" y2="1518"/>
+  <ellipse class="att" cx="2540" cy="1590" rx="62" ry="21"/>
+  <text class="att-text" x="2540" y="1590">invoice_no</text>
+  <ellipse class="att" cx="2510" cy="1670" rx="62" ry="21"/>
+  <text class="att-text" x="2510" y="1670">amount</text>
+  <ellipse class="att" cx="2050" cy="1650" rx="62" ry="21"/>
+  <text class="att-text" x="2050" y="1650">discount</text>
+  <ellipse class="att" cx="2050" cy="1730" rx="62" ry="21"/>
+  <text class="att-text" x="2050" y="1730">status</text>
+  <ellipse class="att" cx="2430" cy="1740" rx="62" ry="21"/>
+  <text class="att-text" x="2430" y="1740">due_date</text>
+  <ellipse class="att" cx="2050" cy="2010" rx="62" ry="21"/>
+  <text class="att-text" x="2050" y="2010">payment_id</text>
+  <line class="pk-line" x1="2022" y1="2018" x2="2078" y2="2018"/>
+  <ellipse class="att" cx="2080" cy="2110" rx="62" ry="21"/>
+  <text class="att-text" x="2080" y="2110">method</text>
+  <ellipse class="att" cx="2280" cy="2150" rx="62" ry="21"/>
+  <text class="att-text" x="2280" y="2150">amount</text>
+  <ellipse class="att" cx="2500" cy="2110" rx="62" ry="21"/>
+  <text class="att-text" x="2500" y="2110">transaction_id</text>
+  <ellipse class="att" cx="2510" cy="2010" rx="62" ry="21"/>
+  <text class="att-text" x="2510" y="2010">status</text>
+  <text class="card" x="1487" y="320">1</text>
+  <text class="card" x="535" y="348">1..*</text>
+  <text class="card" x="1813" y="348">1..*</text>
+  <text class="card" x="2765" y="320">1..*</text>
+  <text class="card" x="1495.7" y="373.9">1</text>
+  <text class="card" x="288.9" y="933.9">1..*</text>
+  <text class="card" x="1526.1" y="386.5">1</text>
+  <text class="card" x="694.3" y="930.6">1..*</text>
+  <text class="card" x="1552.8" y="402.9">1</text>
+  <text class="card" x="1090.2" y="921.8">1..*</text>
+  <text class="card" x="1598.2" y="428.6">1</text>
+  <text class="card" x="1638.2" y="943.9">1..*</text>
+  <text class="card" x="1675.7" y="438.8">1</text>
+  <text class="card" x="1687.3" y="955.4">1..*</text>
+  <text class="card" x="1731.4" y="422.5">1</text>
+  <text class="card" x="2260.2" y="904.9">1..*</text>
+  <text class="card" x="1768.5" y="408.1">1</text>
+  <text class="card" x="2658.4" y="907.1">1..*</text>
+  <text class="card" x="1804.3" y="398.1">1</text>
+  <text class="card" x="3063.5" y="908.5">1..*</text>
+  <text class="card" x="1636" y="1061">1</text>
+  <text class="card" x="1664" y="1527">1..*</text>
+  <text class="card" x="1195" y="1598">1</text>
+  <text class="card" x="1535" y="1570">1..*</text>
+  <text class="card" x="1695.2" y="1061.2">1</text>
+  <text class="card" x="2241.7" y="1525.9">1</text>
+  <text class="card" x="2266" y="1641">1</text>
+  <text class="card" x="2294" y="1977">1..*</text>
+</svg>
