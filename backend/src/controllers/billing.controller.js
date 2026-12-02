@@ -5,7 +5,7 @@ import Payment from '../models/Payment.js';
 import { badRequest, forbidden, notFound } from '../utils/httpError.js';
 import { addDays, addMonths, toDateStr } from '../utils/time.js';
 import { notifyRoles, notifyUsers } from '../services/notification.service.js';
-import { sendMail } from '../services/mail.service.js';
+import { sendMail, esc } from '../services/mail.service.js';
 import { audit } from '../services/audit.service.js';
 
 export const FOLLOW_UP_DISCOUNT = 0.4; // 40% off consultation for a follow-up within 2 months
@@ -67,25 +67,33 @@ export async function generateInvoice(req, res) {
   if (appt.status !== 'Completed') throw badRequest('Only completed appointments can be billed');
   if (appt.isInvoiceGenerated) throw badRequest('An invoice already exists for this appointment');
 
-  const bill = await buildBill(appt);
-  const invoice = await Invoice.create({
-    invoiceNo: `INV-${toDateStr().replaceAll('-', '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
-    appointment: appt._id,
-    patient: appt.patient,
-    doctor: appt.doctor,
-    items: bill.items,
-    consultationAmount: bill.consultationAmount,
-    testsAmount: bill.testsAmount,
-    discount: bill.discount,
-    amount: bill.amount,
-    note: bill.note,
-    dueDate: addDays(toDateStr(), 30),
-    generatedBy: req.user._id,
-  });
+  // Claim the visit first, so two people clicking "Generate" at once cannot both bill it
+  const claimed = await Appointment.findOneAndUpdate({ _id: appt._id, isInvoiceGenerated: false }, { isInvoiceGenerated: true });
+  if (!claimed) throw badRequest('An invoice already exists for this appointment');
 
-  appt.isInvoiceGenerated = true;
-  appt.totalAmount = bill.amount;
-  await appt.save();
+  const bill = await buildBill(appt);
+  let invoice;
+  try {
+    invoice = await Invoice.create({
+      invoiceNo: `INV-${toDateStr().replaceAll('-', '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+      appointment: appt._id,
+      patient: appt.patient,
+      doctor: appt.doctor,
+      items: bill.items,
+      consultationAmount: bill.consultationAmount,
+      testsAmount: bill.testsAmount,
+      discount: bill.discount,
+      amount: bill.amount,
+      note: bill.note,
+      dueDate: addDays(toDateStr(), 30),
+      generatedBy: req.user._id,
+    });
+  } catch (err) {
+    await Appointment.updateOne({ _id: appt._id }, { isInvoiceGenerated: false });
+    throw err;
+  }
+
+  await Appointment.updateOne({ _id: appt._id }, { totalAmount: bill.amount });
   const full = await populateInvoice(Invoice.findById(invoice._id));
   await notifyUsers([full.patient._id], {
     type: 'billing', title: 'New bill',
@@ -94,7 +102,7 @@ export async function generateInvoice(req, res) {
   });
   await sendMail({
     to: full.patient.email, subject: `Your bill ${full.invoiceNo}`, title: 'Your bill is ready',
-    html: `<p>Hi ${full.patient.fullName},</p><p>Your bill for the visit with <b>${full.doctor.fullName}</b> is <b>৳${full.amount.toLocaleString('en-US')}</b>, due by ${full.dueDate}.</p><p>You can pay online from <i>My Bills</i> in your MindCare account.</p>`,
+    html: `<p>Hi ${esc(full.patient.fullName)},</p><p>Your bill for the visit with <b>${esc(full.doctor.fullName)}</b> is <b>৳${full.amount.toLocaleString('en-US')}</b>, due by ${full.dueDate}.</p><p>You can pay online from <i>My Bills</i> in your MindCare account.</p>`,
   });
   await audit(req, 'invoice.generate', { entity: 'Invoice', entityId: full._id, summary: `${full.invoiceNo} ${full.patient.fullName} ৳${full.amount}` });
   res.status(201).json(full);
@@ -155,21 +163,28 @@ export async function payInvoice(req, res) {
   );
   if (!updated) throw badRequest('This invoice is already paid');
 
-  const payment = await Payment.create({
-    invoice: invoice._id,
-    patient: req.user._id,
-    amount: invoice.amount,
-    method,
-    accountRef,
-    transactionId: `TXN${Date.now().toString(36).toUpperCase()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
-  });
+  let payment;
+  try {
+    payment = await Payment.create({
+      invoice: invoice._id,
+      patient: req.user._id,
+      amount: invoice.amount,
+      method,
+      accountRef,
+      transactionId: `TXN${Date.now().toString(36).toUpperCase()}${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
+    });
+  } catch (err) {
+    // No payment record was written, so do not leave the invoice marked as paid
+    await Invoice.updateOne({ _id: invoice._id }, { status: 'Unpaid', $unset: { paidAt: 1 } });
+    throw err;
+  }
   await notifyRoles(['Admin', 'Staff'], {
     type: 'payment', title: 'Payment received',
     message: `${req.user.fullName} paid ৳${invoice.amount.toLocaleString('en-US')} via ${method} (${invoice.invoiceNo})`, link: `/app/invoices/${invoice._id}`,
   });
   await sendMail({
     to: req.user.email, subject: `Payment receipt ${invoice.invoiceNo}`, title: 'Thank you for your payment',
-    html: `<p>We received <b>৳${invoice.amount.toLocaleString('en-US')}</b> via ${method} (${accountRef}).</p><p>Transaction ID: <b>${payment.transactionId}</b></p>`,
+    html: `<p>We received <b>৳${invoice.amount.toLocaleString('en-US')}</b> via ${esc(method)} (${esc(accountRef)}).</p><p>Transaction ID: <b>${payment.transactionId}</b></p>`,
   });
   await audit(req, 'payment.receive', { entity: 'Payment', entityId: payment._id, summary: `${invoice.invoiceNo} ৳${invoice.amount} via ${method}` });
   res.status(201).json({ payment, invoice: updated });

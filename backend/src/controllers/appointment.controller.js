@@ -4,12 +4,15 @@ import MedicalTest from '../models/MedicalTest.js';
 import { badRequest, conflict, forbidden, notFound } from '../utils/httpError.js';
 import DoctorLeave from '../models/DoctorLeave.js';
 import {
-  dayName, durationFor, fromMinutes, hoursFor, isValidDateStr, overlaps, SLOT_MINUTES, toDateStr, toMinutes, toRanges, VISIT_MODES,
+  addDays, dayName, durationFor, fromMinutes, hoursFor, isValidDateStr, overlaps, SLOT_MINUTES, toDateStr, toMinutes, toRanges, VISIT_MODES,
 } from '../utils/time.js';
 import { notifyRoles, notifyUsers } from '../services/notification.service.js';
 import { audit } from '../services/audit.service.js';
 import { emitCallClosed, endCall } from '../services/call.service.js';
 import { getIO } from '../services/socket.service.js';
+
+const MAX_ADVANCE_DAYS = 180;
+const escapeRx = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const populateAll = (q) =>
   q.populate('doctor', 'fullName specialization consultationFee email')
@@ -23,8 +26,10 @@ async function findOr404(id) {
 
 // POST /api/appointments  (Patient books a slot)
 export async function bookAppointment(req, res) {
-  const { doctorId, date, startTime, description } = req.body;
+  const { doctorId, date, startTime } = req.body;
+  const description = typeof req.body.description === 'string' ? req.body.description.trim() : '';
   const mode = req.body.mode || 'In-person';
+  if (description.length > 1000) throw badRequest('Reason for visit is too long (max 1000 characters)');
   if (!doctorId || !isValidDateStr(date) || !/^\d{2}:\d{2}$/.test(startTime || '')) {
     throw badRequest('Doctor, date and time slot are required');
   }
@@ -47,6 +52,7 @@ export async function bookAppointment(req, res) {
   if (date < toDateStr(now) || (date === toDateStr(now) && start <= now.getHours() * 60 + now.getMinutes())) {
     throw badRequest('That time slot has already passed');
   }
+  if (date > addDays(toDateStr(now), MAX_ADVANCE_DAYS)) throw badRequest(`Appointments can be booked up to ${MAX_ADVANCE_DAYS} days ahead`);
 
   // One active booking per patient per doctor per day keeps the schedule fair
   const sameDay = await Appointment.exists({ patient: req.user._id, doctor: doctor._id, date, holdsSlot: true });
@@ -64,7 +70,7 @@ export async function bookAppointment(req, res) {
     startTime,
     endTime: fromMinutes(start + duration),
     mode,
-    description: description || '',
+    description,
     consultationFee: doctor.consultationFee,
   });
   await notifyRoles(['Staff', 'Admin'], {
@@ -94,13 +100,14 @@ export async function allAppointments(req, res) {
   const filter = {};
   if (req.query.status) filter.status = req.query.status;
   if (req.query.date) filter.date = req.query.date;
-  let list = await populateAll(Appointment.find(filter).sort({ date: -1, startTime: -1 }).limit(500));
   if (req.query.search) {
-    const s = String(req.query.search).toLowerCase();
-    list = list.filter((a) =>
-      a.patient?.fullName?.toLowerCase().includes(s) || a.doctor?.fullName?.toLowerCase().includes(s));
+    // Search the whole history by patient or doctor name, not just the latest 500 rows
+    const rx = new RegExp(escapeRx(String(req.query.search)), 'i');
+    const people = await User.find({ fullName: rx, role: { $in: ['Patient', 'Doctor'] } }).select('_id');
+    const ids = people.map((u) => u._id);
+    filter.$or = [{ patient: { $in: ids } }, { doctor: { $in: ids } }];
   }
-  res.json(list);
+  res.json(await populateAll(Appointment.find(filter).sort({ date: -1, startTime: -1 }).limit(500)));
 }
 
 // GET /api/appointments/:id  (owner patient, owner doctor, staff, admin)
@@ -117,8 +124,10 @@ export async function getAppointment(req, res) {
 export async function approveAppointment(req, res) {
   const appt = await findOr404(req.params.id);
   if (appt.status !== 'Pending') throw badRequest(`Only pending appointments can be approved (this one is ${appt.status})`);
-  appt.status = 'Approved';
-  await appt.save();
+  if (new Date(`${appt.date}T${appt.endTime}:00`) < new Date()) throw badRequest('This appointment time has already passed. Cancel it instead');
+  // Only flips if it is still Pending, so a simultaneous cancel cannot be overwritten
+  const flipped = await Appointment.findOneAndUpdate({ _id: appt._id, status: 'Pending' }, { status: 'Approved' });
+  if (!flipped) throw badRequest('This appointment was just changed by someone else. Please refresh');
   const full = await populateAll(Appointment.findById(appt._id));
   await notifyUsers([full.patient._id], {
     type: 'appointment', title: 'Appointment confirmed',
@@ -137,10 +146,13 @@ export async function cancelAppointment(req, res) {
   const appt = await findOr404(req.params.id);
   if (req.user.role === 'Patient' && String(appt.patient) !== String(req.user._id)) throw forbidden();
   if (!['Pending', 'Approved'].includes(appt.status)) throw badRequest(`A ${appt.status.toLowerCase()} appointment cannot be cancelled`);
-  appt.status = 'Cancelled';
-  appt.holdsSlot = false; // frees the slot for others
-  appt.cancelledBy = req.user.role;
-  await appt.save();
+  // Once the doctor has admitted the patient the visit took place: it ends with a diagnosis, not a cancellation
+  if (appt.call?.startedAt && req.user.role === 'Patient') throw badRequest('This video visit has already started and cannot be cancelled');
+  const flipped = await Appointment.findOneAndUpdate(
+    { _id: appt._id, status: { $in: ['Pending', 'Approved'] } },
+    { status: 'Cancelled', holdsSlot: false, cancelledBy: req.user.role } // holdsSlot false frees the slot for others
+  );
+  if (!flipped) throw badRequest('This appointment was just changed by someone else. Please refresh');
   if (appt.mode === 'Video') emitCallClosed(getIO(), appt._id, 'Cancelled');
   const full = await populateAll(Appointment.findById(appt._id));
   const when = `${full.date} at ${full.startTime}`;

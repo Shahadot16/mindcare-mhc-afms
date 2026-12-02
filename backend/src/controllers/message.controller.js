@@ -55,9 +55,11 @@ export async function unreadCount(req, res) {
 export async function conversation(req, res) {
   const other = req.params.userId;
   if (!(await canChat(req.user, other))) throw forbidden('You can only message your own doctors or patients');
-  const msgs = await Message.find({
+  // The latest 500 messages (newest first in the query), shown oldest first
+  const latest = await Message.find({
     $or: [{ from: req.user._id, to: other }, { from: other, to: req.user._id }],
-  }).sort({ createdAt: 1 }).limit(500);
+  }).sort({ createdAt: -1 }).limit(500);
+  const msgs = latest.reverse();
   const { modifiedCount } = await Message.updateMany({ from: other, to: req.user._id, read: false }, { read: true });
   if (modifiedCount) emitToUser(other, 'chat:read', { by: String(req.user._id) });
   res.json(msgs);

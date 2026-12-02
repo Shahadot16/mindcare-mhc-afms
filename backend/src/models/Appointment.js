@@ -53,5 +53,8 @@ appointmentSchema.index(
   { unique: true, partialFilterExpression: { holdsSlot: true } }
 );
 appointmentSchema.index({ patient: 1, date: -1 });
+appointmentSchema.index({ doctor: 1, date: -1 }); // doctor's list and dashboard (the unique index above only covers active slots)
+appointmentSchema.index({ status: 1, date: 1 }); // staff queues and dashboard counts
+appointmentSchema.index({ 'tests.status': 1 }); // lab queue
 
 export default mongoose.model('Appointment', appointmentSchema);

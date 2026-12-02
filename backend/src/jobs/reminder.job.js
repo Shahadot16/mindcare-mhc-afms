@@ -1,7 +1,7 @@
 import cron from 'node-cron';
 import Appointment from '../models/Appointment.js';
 import { notifyUsers } from '../services/notification.service.js';
-import { sendMail } from '../services/mail.service.js';
+import { sendMail, esc } from '../services/mail.service.js';
 import { addDays, toDateStr } from '../utils/time.js';
 import { callTimes } from '../utils/callWindow.js';
 
@@ -26,7 +26,7 @@ export async function sendTomorrowReminders() {
       to: a.patient.email,
       subject: 'Reminder: your appointment tomorrow',
       title: 'See you tomorrow',
-      html: `<p>Hi ${a.patient.fullName},</p><p>This is a reminder of your appointment with <b>${a.doctor.fullName}</b> (${a.doctor.specialization}) on <b>${when}</b>.</p><p>If you can't make it, please cancel from your dashboard so someone else can use the slot.</p>`,
+      html: `<p>Hi ${esc(a.patient.fullName)},</p><p>This is a reminder of your appointment with <b>${esc(a.doctor.fullName)}</b> (${esc(a.doctor.specialization)}) on <b>${when}</b>.</p><p>If you can't make it, please cancel from your dashboard so someone else can use the slot.</p>`,
     });
     a.reminderSent = true;
     await a.save();
@@ -61,7 +61,7 @@ export async function sendVideoCallReminders(now = new Date()) {
         to: a.patient.email,
         subject: 'Your video consultation starts in 1 hour',
         title: 'Video call in 1 hour',
-        html: `<p>Hi ${a.patient.fullName},</p><p>Your video consultation with <b>${a.doctor.fullName}</b> starts at <b>${a.startTime}</b> today.</p><p>Please sit somewhere quiet and private, and check your camera, microphone and internet. You can join the waiting room 10 minutes before the start time.</p>`,
+        html: `<p>Hi ${esc(a.patient.fullName)},</p><p>Your video consultation with <b>${esc(a.doctor.fullName)}</b> starts at <b>${a.startTime}</b> today.</p><p>Please sit somewhere quiet and private, and check your camera, microphone and internet. You can join the waiting room 10 minutes before the start time.</p>`,
       });
       a.reminder1hSent = true;
       sent += 1;

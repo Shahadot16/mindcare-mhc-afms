@@ -24,9 +24,16 @@ export async function financeReport(req, res) {
     paidAt: { $gte: startOfDay(start), $lt: startOfDay(addDays(end, 1)) },
   }).populate('doctor', 'fullName specialization').populate('appointment', 'tests');
 
-  const paidToday = await Invoice.find({ status: 'Paid', paidAt: { $gte: startOfDay(today) } }).select('amount');
-  const paidMonth = await Invoice.find({ status: 'Paid', paidAt: { $gte: startOfDay(monthStart) } }).select('amount');
-  const unpaid = await Invoice.find({ status: 'Unpaid' }).select('amount');
+  // Totals are summed by the database, so the report stays fast as invoices pile up
+  const total = async (match) => {
+    const [r] = await Invoice.aggregate([{ $match: match }, { $group: { _id: null, amount: { $sum: '$amount' }, count: { $sum: 1 } } }]);
+    return { amount: r?.amount || 0, count: r?.count || 0 };
+  };
+  const [paidToday, paidMonth, unpaid] = await Promise.all([
+    total({ status: 'Paid', paidAt: { $gte: startOfDay(today) } }),
+    total({ status: 'Paid', paidAt: { $gte: startOfDay(monthStart) } }),
+    total({ status: 'Unpaid' }),
+  ]);
 
   // Revenue per doctor
   const byDoctorMap = new Map();
@@ -74,15 +81,15 @@ export async function financeReport(req, res) {
   res.json({
     range: { start, end },
     summary: {
-      revenueToday: sum(paidToday, (i) => i.amount),
-      revenueThisMonth: sum(paidMonth, (i) => i.amount),
+      revenueToday: paidToday.amount,
+      revenueThisMonth: paidMonth.amount,
       revenueInRange: sum(paidInRange, (i) => i.amount),
       consultationRevenue: sum(paidInRange, (i) => i.consultationAmount),
       testRevenue: sum(paidInRange, (i) => i.testsAmount),
       discountsGiven: sum(paidInRange, (i) => i.discount),
       paidInvoices: paidInRange.length,
-      outstandingAmount: sum(unpaid, (i) => i.amount),
-      outstandingInvoices: unpaid.length,
+      outstandingAmount: unpaid.amount,
+      outstandingInvoices: unpaid.count,
       appointmentsInRange,
     },
     byDoctor: [...byDoctorMap.values()].sort((a, b) => b.total - a.total),

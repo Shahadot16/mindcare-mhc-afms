@@ -37,6 +37,8 @@ const userSchema = new mongoose.Schema(
     resetTokenHash: { type: String, select: false },
     resetTokenExpires: { type: Date, select: false },
     lastLoginAt: Date,
+    // Set whenever the password changes. Sessions (JWTs) issued before this moment stop working.
+    passwordChangedAt: Date,
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true }
@@ -45,6 +47,7 @@ const userSchema = new mongoose.Schema(
 userSchema.pre('save', async function hashPassword() {
   if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 10);
+  if (!this.isNew) this.passwordChangedAt = new Date();
 });
 
 userSchema.methods.matchPassword = function matchPassword(plain) {
@@ -56,6 +59,7 @@ userSchema.set('toJSON', {
     delete ret.password;
     delete ret.resetTokenHash;
     delete ret.resetTokenExpires;
+    delete ret.passwordChangedAt;
     delete ret.__v;
     return ret;
   },

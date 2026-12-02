@@ -1,6 +1,8 @@
 import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import mongoose from 'mongoose';
+import { issuedBeforePasswordChange } from '../middleware/auth.middleware.js';
 import { registerCallHandlers, startCallSweeper } from './call.service.js';
 
 let io = null;
@@ -13,9 +15,9 @@ export function initSocket(httpServer) {
 
   io.use(async (socket, next) => {
     try {
-      const { id } = jwt.verify(socket.handshake.auth?.token, process.env.JWT_SECRET);
-      const user = await User.findById(id).select('fullName role isActive');
-      if (!user?.isActive) return next(new Error('unauthorized'));
+      const payload = jwt.verify(socket.handshake.auth?.token, process.env.JWT_SECRET);
+      const user = await User.findById(payload.id).select('fullName role isActive passwordChangedAt');
+      if (!user?.isActive || issuedBeforePasswordChange(payload, user)) return next(new Error('unauthorized'));
       socket.user = user;
       next();
     } catch {
@@ -29,8 +31,8 @@ export function initSocket(httpServer) {
     socket.join(`role:${role}`);
 
     // Typing indicator for chat (not persisted)
-    socket.on('chat:typing', ({ to }) => {
-      if (to) io.to(`user:${to}`).emit('chat:typing', { from: String(_id) });
+    socket.on('chat:typing', ({ to } = {}) => {
+      if (mongoose.isValidObjectId(to)) io.to(`user:${to}`).emit('chat:typing', { from: String(_id) });
     });
 
     // Video consultation signaling

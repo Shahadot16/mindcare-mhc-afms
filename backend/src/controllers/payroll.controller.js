@@ -67,12 +67,16 @@ export async function generatePayroll(req, res) {
 
 // PATCH /api/payroll/:id/pay — marks the run as paid and notifies each employee
 export async function payPayroll(req, res) {
-  const run = await PayrollRun.findById(req.params.id);
-  if (!run) throw notFound('Payroll run not found');
-  if (run.status === 'Paid') throw badRequest('Already paid');
-  run.status = 'Paid';
-  run.paidAt = new Date();
-  await run.save();
+  // Atomic Draft -> Paid, so a double click cannot pay (and notify) twice
+  const run = await PayrollRun.findOneAndUpdate(
+    { _id: req.params.id, status: 'Draft' },
+    { status: 'Paid', paidAt: new Date() },
+    { returnDocument: 'after' }
+  );
+  if (!run) {
+    if (!(await PayrollRun.exists({ _id: req.params.id }))) throw notFound('Payroll run not found');
+    throw badRequest('Already paid');
+  }
   for (const e of run.entries) {
     await notifyUsers([e.user], {
       type: 'payment', title: `Salary for ${run.month} paid`,

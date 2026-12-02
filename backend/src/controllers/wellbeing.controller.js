@@ -82,7 +82,7 @@ export async function saveMood(req, res) {
   if (!isValidDateStr(date) || date > toDateStr()) throw badRequest('Invalid date');
   const mood = Number(req.body.mood);
   if (!(mood >= 1 && mood <= 5)) throw badRequest('Choose how you feel (1 to 5)');
-  const emotions = (req.body.emotions || []).filter((e) => EMOTIONS.includes(e));
+  const emotions = (Array.isArray(req.body.emotions) ? req.body.emotions : []).filter((e) => EMOTIONS.includes(e));
   const update = {
     mood, emotions, note: (req.body.note || '').slice(0, 1000),
     sleepHours: req.body.sleepHours === '' || req.body.sleepHours == null ? undefined : Number(req.body.sleepHours),

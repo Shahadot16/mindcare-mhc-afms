@@ -1,8 +1,28 @@
 import User from '../models/User.js';
 import Appointment from '../models/Appointment.js';
 import { badRequest, notFound } from '../utils/httpError.js';
-import { DAYS } from '../utils/time.js';
+import { DAYS, toDateStr } from '../utils/time.js';
 import { audit } from '../services/audit.service.js';
+import { notifyUsers } from '../services/notification.service.js';
+import { emitCallClosed } from '../services/call.service.js';
+import { getIO } from '../services/socket.service.js';
+
+/** A deactivated doctor can no longer see patients: cancel their upcoming visits and tell the patients. */
+async function cancelUpcomingVisits(doctor) {
+  const upcoming = await Appointment.find({ doctor: doctor._id, date: { $gte: toDateStr() }, status: { $in: ['Pending', 'Approved'] } });
+  for (const a of upcoming) {
+    a.status = 'Cancelled';
+    a.holdsSlot = false;
+    a.cancelledBy = 'Doctor unavailable';
+    await a.save();
+    if (a.mode === 'Video') emitCallClosed(getIO(), a._id, 'Cancelled');
+  }
+  await notifyUsers(upcoming.map((a) => a.patient), {
+    type: 'appointment', priority: 'high', title: 'Appointment cancelled',
+    message: `${doctor.fullName} is no longer available. Please book another doctor. We're sorry for the inconvenience.`, link: '/app/doctors',
+  });
+  return upcoming.length;
+}
 
 // GET /api/users?role=Doctor&search=
 export async function listUsers(req, res) {
@@ -20,7 +40,7 @@ export async function listUsers(req, res) {
 // POST /api/users  (Admin hires Doctor / Staff / Admin)
 export async function createUser(req, res) {
   const { fullName, email, password, role, specialization, consultationFee, contactNumber, gender, address } = req.body;
-  if (!fullName || !email || !password) throw badRequest('Name, email and password are required');
+  if (![fullName, email, password].every((v) => typeof v === 'string') || !fullName.trim() || !email || !password) throw badRequest('Name, email and password are required');
   if (!['Doctor', 'Staff', 'Admin'].includes(role)) throw badRequest('Role must be Doctor, Staff or Admin');
   if (password.length < 6) throw badRequest('Password must be at least 6 characters');
 
@@ -46,16 +66,18 @@ export async function updateUser(req, res) {
   const user = await User.findById(req.params.id);
   if (!user) throw notFound('User not found');
 
+  const wasActive = user.isActive;
   if (String(user._id) === String(req.user._id) && req.body.isActive === false) throw badRequest('You cannot deactivate your own account');
   const fields = ['fullName', 'email', 'contactNumber', 'gender', 'address', 'isActive'];
   if (user.role !== 'Patient') fields.push('salary');
   if (user.role === 'Doctor') fields.push('specialization', 'consultationFee', 'bio', 'commissionRate');
   for (const f of fields) if (req.body[f] !== undefined) user[f] = req.body[f];
   if (req.body.password) {
-    if (req.body.password.length < 6) throw badRequest('Password must be at least 6 characters');
+    if (typeof req.body.password !== 'string' || req.body.password.length < 6) throw badRequest('Password must be at least 6 characters');
     user.password = req.body.password;
   }
   await user.save();
+  if (user.role === 'Doctor' && wasActive && !user.isActive) await cancelUpcomingVisits(user);
   const what = req.body.isActive !== undefined && Object.keys(req.body).length === 1
     ? (user.isActive ? 'Reactivated' : 'Deactivated') : 'Updated';
   await audit(req, what === 'Updated' ? 'user.update' : 'user.status', { entity: 'User', entityId: user._id, summary: `${what} ${user.fullName}` });
@@ -73,6 +95,7 @@ export async function deleteUser(req, res) {
   if (hasHistory) {
     user.isActive = false;
     await user.save();
+    if (user.role === 'Doctor') await cancelUpcomingVisits(user);
     await audit(req, 'user.status', { entity: 'User', entityId: user._id, summary: `Deactivated ${user.fullName} (has history)` });
     return res.json({ message: `${user.fullName} has appointment history, so the account was deactivated instead of deleted` });
   }

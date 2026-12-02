@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Save, KeyRound, Mail, Phone, MapPin, BadgeCheck } from 'lucide-react';
-import api, { errMsg } from '@/api/client';
+import api, { errMsg, tokenStore } from '@/api/client';
 import { useAuth } from '@/context/AuthContext';
 import { Avatar, Badge, Button, Card, CardHeader, Input, PageHeader, Select, Textarea } from '@/components/ui';
 import { fmtDate, fmtHour, money } from '@/utils/format';
@@ -32,7 +32,8 @@ export default function Profile() {
     if (pw.newPassword !== pw.confirm) return toast.error('New passwords do not match');
     setSavingPw(true);
     try {
-      await api.put('/auth/profile', { currentPassword: pw.currentPassword, newPassword: pw.newPassword });
+      const { data } = await api.put('/auth/profile', { currentPassword: pw.currentPassword, newPassword: pw.newPassword });
+      if (data.token) tokenStore.set(data.token); // the old token stops working after a password change
       setPw({ currentPassword: '', newPassword: '', confirm: '' });
       toast.success('Password changed');
     } catch (err) { toast.error(errMsg(err)); } finally { setSavingPw(false); }

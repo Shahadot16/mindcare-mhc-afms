@@ -2,6 +2,8 @@ import DoctorLeave from '../models/DoctorLeave.js';
 import Appointment from '../models/Appointment.js';
 import User from '../models/User.js';
 import { audit } from '../services/audit.service.js';
+import { emitCallClosed } from '../services/call.service.js';
+import { getIO } from '../services/socket.service.js';
 import { notifyUsers } from '../services/notification.service.js';
 import { badRequest, forbidden, notFound } from '../utils/httpError.js';
 import { isValidDateStr, toDateStr } from '../utils/time.js';
@@ -33,6 +35,7 @@ export async function addLeave(req, res) {
     a.holdsSlot = false;
     a.cancelledBy = 'Doctor leave';
     await a.save();
+    if (a.mode === 'Video') emitCallClosed(getIO(), a._id, 'Cancelled');
   }
   await notifyUsers(affected.map((a) => a.patient), {
     type: 'appointment', priority: 'high', title: 'Appointment cancelled',

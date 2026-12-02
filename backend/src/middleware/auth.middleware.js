@@ -8,6 +8,10 @@ export function signToken(user) {
   });
 }
 
+/** A token issued before the last password change is no longer accepted. */
+export const issuedBeforePasswordChange = (payload, user) =>
+  Boolean(user.passwordChangedAt) && payload.iat < Math.floor(user.passwordChangedAt.getTime() / 1000);
+
 /** Requires a valid "Authorization: Bearer <token>" header. */
 export async function protect(req, _res, next) {
   const header = req.headers.authorization || '';
@@ -23,6 +27,7 @@ export async function protect(req, _res, next) {
 
   const user = await User.findById(payload.id);
   if (!user || !user.isActive) throw new HttpError(401, 'Account not found or disabled');
+  if (issuedBeforePasswordChange(payload, user)) throw new HttpError(401, 'Your password was changed. Please log in again');
   req.user = user;
   next();
 }

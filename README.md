@@ -30,7 +30,7 @@ screenings, risk alerts), communication (live notifications, doctor–patient ch
 | Layer | Tech |
 |-------|------|
 | Frontend | React 19, Vite, React Router 7, Tailwind CSS v4, Recharts, Socket.io client, lucide-react |
-| Backend | Node.js, Express 5, Mongoose 8, Socket.io, JWT, bcrypt, Helmet, express-rate-limit, Nodemailer, node-cron |
+| Backend | Node.js, Express 5, Mongoose 9, Socket.io, JWT, bcrypt, Helmet, express-rate-limit, Nodemailer, node-cron |
 | Database | MongoDB (local or Atlas) |
 | Tooling | node:test + Supertest, oxlint, Docker, GitHub Actions |
 
@@ -41,7 +41,7 @@ screenings, risk alerts), communication (live notifications, doctor–patient ch
 Requirements: **Node.js 20+** and **MongoDB** (local service or an Atlas cluster).
 
 ```bash
-npm run install:all      # installs root, server and client packages
+npm run install:all      # installs root, backend and frontend packages
 npm run seed:reset       # wipes the database and loads ~6 months of demo data
 npm run dev              # API + realtime on :5050, web app on :5180
 ```
@@ -89,7 +89,7 @@ and the forgot-password page shows the reset link directly (development only). A
 ## Tests
 
 ```bash
-cd server
+cd backend
 npm test        # uses a separate database: mhc_afms_test (override with MONGO_URI_TEST)
 ```
 
@@ -138,7 +138,7 @@ on every push to `main` and on every pull request.
 ## Project structure
 
 ```
-Mental Health Care AFMS/
+mindcare-mhc-afms/
 ├── backend/                    Express API + Socket.io       → see backend/README.md
 │   ├── src/
 │   │   ├── server.js           entry point
@@ -165,6 +165,9 @@ Mental Health Care AFMS/
 │       ├── pages/              public/ auth/ shared/ patient/ doctor/ staff/ admin/
 │       ├── constants/  utils/  styles/
 │
+├── doc/
+│   ├── diagrams_final/         DFD, use case, class, ERD, sequence, activity, Gantt (svg + png + generator)
+│   └── reference/              original project report (PDF) and draw.io file
 ├── .github/workflows/ci.yml    tests + lint + build on every push
 ├── docker-compose.yml          mongo + api + web (nginx)
 └── package.json                root scripts (npm run dev runs both)
@@ -194,4 +197,18 @@ Mental Health Care AFMS/
 
 Socket events: `notification`, `chat:message`, `chat:typing`, `chat:read`, and for video calls `call:join`, `call:admit`, `call:ready`, `call:signal` (offer / answer / ICE), `call:state`, `call:end`, `call:leave`.
 
-Optional TURN server for strict networks (`backend/.env`): `TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL`.
+**TURN (recommended for production).** STUN alone fails behind strict NAT and on many mobile networks. Set `TURN_URL` (comma-separated), `TURN_USERNAME`, `TURN_CREDENTIAL` in `backend/.env`. With Docker, an optional coturn relay is included: set `TURN_PUBLIC_IP`, `TURN_USERNAME`, `TURN_CREDENTIAL` in a root `.env`, point `TURN_URL` at `turn:<your-ip>:3478?transport=udp,turn:<your-ip>:3478?transport=tcp`, open UDP/TCP 3478 and UDP 49160-49200, then run `docker compose --profile turn up -d`. Browsers also need **HTTPS** (except on localhost) to allow the camera and microphone.
+
+**Time zone.** Appointment times are clinic time. The server pins `TZ` (default `Asia/Dhaka`, set in the Docker image and `src/config/tz.js`), and the frontend reads call windows in clinic time (`VITE_CLINIC_UTC_OFFSET`, default `+06:00`; `VITE_CLINIC_TZ`, default `Asia/Dhaka`). Change all three together if the clinic is elsewhere.
+
+**Signaling rules.** Offers, answers and ICE candidates are relayed only while the call is admitted and inside its time window, only to the other side (the doctor sends the offer, the patient the answer), and only up to 32 KB each. Ending or cancelling a call removes everyone from its room.
+
+---
+
+## Documentation
+
+Diagrams and the original report live in [`doc/`](doc/). See [`doc/diagrams_final/README.md`](doc/diagrams_final/README.md)
+for the diagram index and how to regenerate them.
+
+Working notes for the AI-assisted workflow (`doc/PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `STATUS.md`, `DECISIONS.md`,
+`FEEDBACK.md`, `CONVENTIONS.md`, and `OPENCODE_PROJECT_WORKFLOW.md`) are **local only and git-ignored. Do not commit them.**
