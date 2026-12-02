@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef } from 'react';
-import { Loader2, X, Inbox, AlertCircle } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Loader2, X, Inbox, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { initials } from '@/utils/format';
 
 const cx = (...c) => c.filter(Boolean).join(' ');
@@ -48,11 +48,34 @@ export function Field({ label, hint, error, children, className }) {
   );
 }
 
-export const Input = ({ label, hint, error, className, ...rest }) => (
-  <Field label={label} hint={hint} error={error} className={className}>
-    <input className={cx('input', error && 'border-rose-300 focus:border-rose-400 focus:ring-rose-100')} aria-invalid={error ? true : undefined} {...rest} />
-  </Field>
-);
+/**
+ * Password box with our own show/hide button. The browser's built-in one is drawn by the browser
+ * (dark on dark in dark mode, missing in some browsers), so it is hidden in CSS and replaced by this.
+ */
+export function PasswordInput({ className, ...rest }) {
+  const [shown, setShown] = useState(false);
+  const Icon = shown ? EyeOff : Eye;
+  return (
+    <div className="relative">
+      <input {...rest} type={shown ? 'text' : 'password'} className={cx('input pr-11', className)} />
+      <button type="button" onClick={() => setShown((v) => !v)} aria-label={shown ? 'Hide password' : 'Show password'} aria-pressed={shown}
+        className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-brand-600">
+        <Icon className="size-[18px]" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+export const Input = ({ label, hint, error, className, type, ...rest }) => {
+  const invalid = error && 'border-rose-300 focus:border-rose-400 focus:ring-rose-100';
+  return (
+    <Field label={label} hint={hint} error={error} className={className}>
+      {type === 'password'
+        ? <PasswordInput className={invalid} aria-invalid={error ? true : undefined} {...rest} />
+        : <input type={type} className={cx('input', invalid)} aria-invalid={error ? true : undefined} {...rest} />}
+    </Field>
+  );
+};
 export const Textarea = ({ label, hint, error, className, rows = 3, ...rest }) => (
   <Field label={label} hint={hint} error={error} className={className}><textarea className="input resize-y" rows={rows} {...rest} /></Field>
 );

@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import toast from 'react-hot-toast';
 import { LogIn, Mail, Lock, ShieldCheck, Stethoscope, ClipboardList, User } from 'lucide-react';
 import AuthShell from '@/components/layout/AuthShell';
-import { Button, cx } from '@/components/ui';
+import { Button, PasswordInput, cx } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { errMsg } from '@/api/client';
 
@@ -57,7 +57,7 @@ export default function Login() {
           </span>
           <div className="relative">
             <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-            <input className="input pl-10" type="password" required autoComplete="current-password" placeholder="••••••••"
+            <PasswordInput className="pl-10" required autoComplete="current-password" placeholder="••••••••"
               value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
           </div>
         </label>

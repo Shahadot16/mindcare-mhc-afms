@@ -92,6 +92,9 @@
 }
 
 @layer components {
+  /* We draw our own show/hide button, so hide the browser's (Edge/Chrome) one */
+  input::-ms-reveal, input::-ms-clear { display: none; }
+  input::-webkit-credentials-auto-fill-button { visibility: hidden; position: absolute; right: 0; }
   .input {
     @apply min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-xs
       outline-none transition placeholder:text-slate-400 hover:border-slate-300
