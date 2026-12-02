@@ -3,3 +3,14 @@ dist/
 .env
 *.log
 .DS_Store
+
+# Project-workflow documentation: local only, never commit
+doc/PRD.md
+doc/ARCHITECTURE.md
+doc/DESIGN.md
+doc/STATUS.md
+doc/DECISIONS.md
+doc/FEEDBACK.md
+doc/CONVENTIONS.md
+OPENCODE_PROJECT_WORKFLOW.md
+First prompt to give the AI.txt

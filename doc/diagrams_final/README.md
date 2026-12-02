@@ -30,7 +30,7 @@ The diagrams are drawn by small Node scripts in `generator/diagrams/`, one scrip
 To change a diagram, edit its script, then run:
 
 ```bash
-cd docs/diagrams_final/generator
+cd doc/diagrams_final/generator
 node build.mjs            # rebuild every diagram
 node build.mjs gantt      # rebuild only names that contain "gantt"
 ```
