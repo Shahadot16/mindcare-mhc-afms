@@ -6,7 +6,7 @@ import api, { errMsg } from '@/api/client';
 import useFetch from '@/hooks/useFetch';
 import { Avatar, Button, Card, ConfirmDialog, EmptyState, ErrorBox, PageHeader, PageLoader, StatusBadge, Tabs } from '@/components/ui';
 import { fmtDate, fmtTime, money } from '@/utils/format';
-import { ModeBadge } from '@/components/appointments/VideoCall';
+import { ModeBadge } from '@/components/appointments/CallButton';
 
 export default function ManageAppointments() {
   const { data = [], setData, loading, error, reload } = useFetch('/appointments', []);

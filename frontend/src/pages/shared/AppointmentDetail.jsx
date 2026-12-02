@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Avatar, Button, Card, ErrorBox, PageLoader, StatusBadge } from '@/components/ui';
 import TestResponse from '@/components/appointments/TestResponse';
 import { fmtDate, fmtTime, money } from '@/utils/format';
-import { JoinCallButton, ModeBadge } from '@/components/appointments/VideoCall';
+import { JoinCallButton, ModeBadge } from '@/components/appointments/CallButton';
 
 /** Visit summary / prescription. Printable. */
 export default function AppointmentDetail() {

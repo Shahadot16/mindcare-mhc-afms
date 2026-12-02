@@ -24,6 +24,32 @@ export function isPresent(id, who) {
   return Boolean(presence.get(String(id))?.[who]?.size);
 }
 
+// What the signaling relay may do for each open call: appointmentId -> { admitted, closesAt (ms) }.
+// Kept in memory so relaying an ICE candidate never needs a database read.
+const live = new Map();
+
+/** True while the call is admitted and still inside its time window. */
+function canRelay(id, now = Date.now()) {
+  const c = live.get(String(id));
+  return Boolean(c?.admitted && now <= c.closesAt);
+}
+
+/** Forgets a call and removes every socket from its room. */
+function closeRoom(io, id) {
+  const key = String(id);
+  live.delete(key);
+  presence.delete(key);
+  io?.in(room(key)).socketsLeave(room(key));
+}
+
+/** Sends an event only to the sockets of the other side (never to the sender's own other tabs). */
+function emitToSide(io, id, side, event, payload) {
+  for (const sid of presence.get(String(id))?.[side] || []) io.to(sid).emit(event, payload);
+}
+
+const SIGNAL_TYPES = new Set(['offer', 'answer', 'candidate']);
+const MAX_SIGNAL_BYTES = 32 * 1024;
+
 function stateOf(id, appt) {
   return {
     doctorPresent: isPresent(id, 'doctor'),
@@ -48,11 +74,13 @@ export async function endCall(io, appt, endedBy) {
   appt.call.durationSec = appt.call.startedAt ? Math.round((now - appt.call.startedAt) / 1000) : 0;
   await appt.save();
   io?.to(room(appt._id)).emit('call:ended', { by: endedBy, durationSec: appt.call.durationSec });
+  closeRoom(io, appt._id);
 }
 
 /** Tells the waiting room that the appointment was cancelled (e.g. no-show), so the page can close. */
 export function emitCallClosed(io, id, reason) {
   io?.to(room(id)).emit('call:ended', { by: reason, durationSec: 0 });
+  closeRoom(io, id);
 }
 
 export function registerCallHandlers(io, socket) {
@@ -80,6 +108,7 @@ export function registerCallHandlers(io, socket) {
       socket.join(room(id));
       joined.set(String(id), who);
       addPresence(String(id), who, socket.id);
+      live.set(String(id), { admitted: Boolean(appt.call?.startedAt), closesAt: callTimes(appt).closesAt.getTime() });
 
       if (who === 'patient' && !appt.call?.patientJoinedAt) {
         appt.call.patientJoinedAt = new Date();
@@ -112,6 +141,7 @@ export function registerCallHandlers(io, socket) {
         appt.call.startedAt = new Date();
         await appt.save();
       }
+      live.set(String(id), { admitted: true, closesAt: callTimes(appt).closesAt.getTime() });
       io.to(room(id)).emit('call:admitted', { startedAt: appt.call.startedAt });
       await broadcastState(io, String(id), appt);
       return reply({ ok: true });
@@ -123,14 +153,19 @@ export function registerCallHandlers(io, socket) {
 
   // The patient's camera/mic are ready: the doctor's browser then sends a WebRTC offer
   socket.on('call:ready', ({ id } = {}) => {
-    if (joined.get(String(id)) === 'patient') socket.to(room(id)).emit('call:peer-ready');
+    if (joined.get(String(id)) === 'patient' && canRelay(id)) emitToSide(io, id, 'doctor', 'call:peer-ready');
   });
 
-  // WebRTC offer / answer / ICE candidates, relayed to the other person in the call
+  // WebRTC offer / answer / ICE candidates, relayed to the other person in the call.
+  // Only while the call is admitted and open; the doctor sends the offer, the patient the answer.
   socket.on('call:signal', ({ id, data } = {}) => {
     const who = joined.get(String(id));
-    if (!who || !data) return;
-    socket.to(room(id)).emit('call:signal', { from: who, data });
+    if (!who || !data || typeof data !== 'object' || !SIGNAL_TYPES.has(data.type)) return;
+    if (!canRelay(id)) return;
+    if (data.type === 'offer' && who !== 'doctor') return;
+    if (data.type === 'answer' && who !== 'patient') return;
+    if (JSON.stringify(data).length > MAX_SIGNAL_BYTES) return;
+    emitToSide(io, id, who === 'doctor' ? 'patient' : 'doctor', 'call:signal', { from: who, data });
   });
 
   socket.on('call:end', async ({ id } = {}, ack) => {
@@ -165,6 +200,10 @@ export function startCallSweeper(io) {
       const now = new Date();
       for (const appt of open) {
         if (now > callTimes(appt).closesAt) await endCall(io, appt, 'Time limit');
+      }
+      // Waiting rooms that were never admitted also close when their window runs out
+      for (const [id, c] of [...live]) {
+        if (now.getTime() > c.closesAt) emitCallClosed(io, id, 'Time limit');
       }
     } catch (err) {
       console.error('call sweeper:', err.message);

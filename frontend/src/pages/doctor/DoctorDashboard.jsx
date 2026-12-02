@@ -7,7 +7,7 @@ import { Avatar, Button, Card, CardHeader, EmptyState, ErrorBox, PageLoader, Sta
 import UpcomingList from '@/components/appointments/UpcomingList';
 import RiskAlerts from '@/components/patients/RiskAlerts';
 import DiagnosisModal from '@/components/appointments/DiagnosisModal';
-import { JoinCallButton, ModeBadge } from '@/components/appointments/VideoCall';
+import { JoinCallButton, ModeBadge } from '@/components/appointments/CallButton';
 import { DAYS, fmtDate, fmtHour, fmtTime, greeting, todayStr } from '@/utils/format';
 
 export default function DoctorDashboard() {

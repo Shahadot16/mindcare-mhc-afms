@@ -5,7 +5,7 @@ import useFetch from '@/hooks/useFetch';
 import { Avatar, Button, Card, EmptyState, ErrorBox, PageHeader, PageLoader, StatusBadge, Tabs } from '@/components/ui';
 import DiagnosisModal from '@/components/appointments/DiagnosisModal';
 import { fmtDate, fmtTime, todayStr } from '@/utils/format';
-import { JoinCallButton, ModeBadge } from '@/components/appointments/VideoCall';
+import { JoinCallButton, ModeBadge } from '@/components/appointments/CallButton';
 
 export default function DoctorAppointments() {
   const { data = [], setData, loading, error, reload } = useFetch('/appointments/doctor', []);

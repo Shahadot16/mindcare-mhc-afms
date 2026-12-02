@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { Building2, Video } from 'lucide-react';
 import { Badge, Button } from '@/components/ui';
 import { fmtTime } from '@/utils/format';
+import { clinicHHmm, clinicMoment } from '@/utils/clinicTime';
 
-// Same rules as the server (backend/src/utils/callWindow.js). The server always has the final say.
+// Same rules as the server (backend/src/utils/callWindow.js), read in clinic time rather than the
+// device's zone. The server always has the final say.
 const MIN = 60 * 1000;
 export const callWindow = (a) => {
-  const start = new Date(`${a.date}T${a.startTime}:00`);
-  const end = new Date(`${a.date}T${a.endTime}:00`);
+  const start = clinicMoment(a.date, a.startTime);
+  const end = clinicMoment(a.date, a.endTime);
   return { opensAt: new Date(start - 10 * MIN), start, end, closesAt: new Date(end.getTime() + 10 * MIN) };
 };
 
@@ -42,7 +44,7 @@ export function JoinCallButton({ appointment: a, size = 'sm', role = 'Patient' }
     const sameDay = now.toDateString() === w.opensAt.toDateString();
     return (
       <Button size={size} variant="secondary" icon={Video} disabled title="You can join 10 minutes before the start time">
-        {sameDay ? `Call opens ${fmtTime(`${String(w.opensAt.getHours()).padStart(2, '0')}:${String(w.opensAt.getMinutes()).padStart(2, '0')}`)}` : 'Video call'}
+        {sameDay ? `Call opens ${fmtTime(clinicHHmm(w.opensAt))}` : 'Video call'}
       </Button>
     );
   }

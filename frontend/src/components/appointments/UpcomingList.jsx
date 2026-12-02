@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { CalendarDays } from 'lucide-react';
 import { Avatar, EmptyState, StatusBadge } from '@/components/ui';
 import { fmtDate, fmtTime } from '@/utils/format';
-import { ModeBadge } from '@/components/appointments/VideoCall';
+import { ModeBadge } from '@/components/appointments/CallButton';
 
 /** Compact list of upcoming appointments. `show` picks whose name to display. */
 export default function UpcomingList({ items = [], show = 'doctor', emptyAction }) {

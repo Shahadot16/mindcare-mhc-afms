@@ -18,12 +18,34 @@ services:
       JWT_EXPIRES_IN: 7d
       PORT: 5050
       CLIENT_URL: http://localhost:8080
+      TZ: ${TZ:-Asia/Dhaka} # clinic time: video call windows and slots depend on it
+      # Video calls behind strict NAT / mobile networks need a TURN relay (see the "turn" service below):
+      # TURN_URL: turn:YOUR_PUBLIC_IP:3478?transport=udp,turn:YOUR_PUBLIC_IP:3478?transport=tcp
+      TURN_URL: ${TURN_URL:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_CREDENTIAL: ${TURN_CREDENTIAL:-}
       # Optional real email:
       # SMTP_HOST: smtp.example.com
       # SMTP_PORT: 587
       # SMTP_USER: user
       # SMTP_PASS: pass
       # MAIL_FROM: MindCare <no-reply@example.com>
+
+  # Optional TURN relay for video calls:  docker compose --profile turn up -d
+  # Set TURN_PUBLIC_IP, TURN_USERNAME and TURN_CREDENTIAL in .env, and open UDP/TCP 3478 and UDP 49160-49200.
+  turn:
+    profiles: [turn]
+    image: coturn/coturn:4.6
+    restart: unless-stopped
+    ports:
+      - "3478:3478/udp"
+      - "3478:3478/tcp"
+      - "49160-49200:49160-49200/udp"
+    command: >
+      -n --lt-cred-mech --fingerprint --realm=mindcare
+      --user=${TURN_USERNAME:-mindcare}:${TURN_CREDENTIAL:-change-me}
+      --external-ip=${TURN_PUBLIC_IP:-127.0.0.1}
+      --min-port=49160 --max-port=49200 --no-multicast-peers --no-cli
 
   frontend:
     build: ./frontend
